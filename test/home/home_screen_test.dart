@@ -128,6 +128,32 @@ void main() {
     expect(_gridColumns(tester), 2);
   });
 
+  testWidgets('an add card alone on the last row spans the grid', (
+    tester,
+  ) async {
+    // Arrange / Act: two objects fill row one, leaving the add card alone.
+    await _pump(tester, HomeScreen(objects: _designObjects.sublist(0, 2)));
+
+    // Assert
+    final cards = find.byType(ObjectCard);
+    final gridWidth =
+        tester.getTopRight(cards.last).dx - tester.getTopLeft(cards.first).dx;
+    expect(tester.getSize(find.byType(AddCard)).width, closeTo(gridWidth, 0.5));
+  });
+
+  testWidgets('an add card sharing its row keeps a column width', (
+    tester,
+  ) async {
+    // Arrange / Act
+    await _pump(tester, HomeScreen(objects: _designObjects.sublist(0, 1)));
+
+    // Assert
+    expect(
+      tester.getSize(find.byType(AddCard)).width,
+      closeTo(tester.getSize(find.byType(ObjectCard)).width, 0.5),
+    );
+  });
+
   testWidgets('grid uses four columns on a portrait tablet', (tester) async {
     // Arrange / Act
     await _pumpResponsiveHome(

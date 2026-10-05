@@ -414,7 +414,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var column = 0; column < columns; column++) ...[
+                    for (
+                      var column = 0;
+                      column < _columnsInRow(row, columns, tiles.length);
+                      column++
+                    ) ...[
                       if (column > 0) const SizedBox(width: _gridGap),
                       Expanded(
                         child: row * columns + column < tiles.length
@@ -431,6 +435,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       },
     );
   }
+
+  /// A tile alone on the last row takes the whole row: one card beside an
+  /// empty slot reads as a grid that never finished.
+  static int _columnsInRow(int row, int columns, int tileCount) =>
+      tileCount - row * columns == 1 ? 1 : columns;
 
   /// Entrance stagger plus the press scale, which is the feedback before a
   /// card opens.
