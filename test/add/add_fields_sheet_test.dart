@@ -350,6 +350,46 @@ void main() {
       expect(_caretOpacity(tester), 0);
     });
 
+    // Android's back key hides the keyboard but leaves the field focused, so
+    // a second tap has to ask for the keyboard rather than for focus.
+    testWidgets('tapping the focused row brings the keyboard back', (
+      tester,
+    ) async {
+      await _pumpSheet(tester);
+      await tester.pump(_settle);
+      tester.testTextInput.log.clear();
+
+      // The empty field is a few points wide; the rest of the row is padding.
+      await tester.tapAt(
+        tester.getTopRight(find.byType(AddValueField)) + const Offset(-8, 8),
+      );
+      await tester.pump();
+
+      expect(
+        tester.testTextInput.log.map((call) => call.method),
+        contains('TextInput.show'),
+      );
+    });
+
+    testWidgets('tapping the focused field name brings the keyboard back', (
+      tester,
+    ) async {
+      await _pumpSheet(tester);
+      await tester.pump(_settle);
+      await _tapChip(tester, 'OTHER');
+      await tester.tap(find.text('FIELD NAME'));
+      await tester.pump();
+      tester.testTextInput.log.clear();
+
+      await tester.tap(find.byType(AddMonoInput));
+      await tester.pump();
+
+      expect(
+        tester.testTextInput.log.map((call) => call.method),
+        contains('TextInput.show'),
+      );
+    });
+
     testWidgets('a long value shrinks, and the caret shrinks with it', (
       tester,
     ) async {

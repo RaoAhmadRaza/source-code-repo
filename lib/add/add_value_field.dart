@@ -25,6 +25,17 @@ const _caretGap = 4.0;
 const _ruleWeight = 1.5;
 const _ruleGap = 12.0;
 
+/// Focuses the field, or, when it already has focus, brings the keyboard
+/// back: Android's back key hides the keyboard but leaves the focus where it
+/// was, so asking for focus again would do nothing.
+void _focusOrShowKeyboard(FocusNode node, GlobalKey<EditableTextState> field) {
+  if (node.hasFocus) {
+    field.currentState?.requestKeyboard();
+    return;
+  }
+  node.requestFocus();
+}
+
 /// The value being typed at 42pt, with the caret drawn by the app.
 ///
 /// The platform cursor is off: the design's caret is a square 2 × 38 bar that
@@ -62,6 +73,8 @@ class _AddValueFieldState extends State<AddValueField>
     vsync: this,
     duration: _blinkPeriod,
   );
+
+  final GlobalKey<EditableTextState> _field = GlobalKey();
 
   @override
   void initState() {
@@ -106,7 +119,7 @@ class _AddValueFieldState extends State<AddValueField>
   Widget build(BuildContext context) {
     return GestureDetector(
       // A near-empty field is only a few points wide; the whole row focuses.
-      onTap: widget.focusNode.requestFocus,
+      onTap: () => _focusOrShowKeyboard(widget.focusNode, _field),
       behavior: HitTestBehavior.opaque,
       child: Container(
         padding: const EdgeInsets.only(bottom: _ruleGap),
@@ -159,6 +172,7 @@ class _AddValueFieldState extends State<AddValueField>
 
   Widget _buildField(TextStyle style) {
     return EditableText(
+      key: _field,
       controller: widget.controller,
       focusNode: widget.focusNode,
       style: style,
@@ -224,7 +238,7 @@ class _AddValueFieldState extends State<AddValueField>
 /// A single mono line with its placeholder drawn behind it: OTHER's field
 /// name and a new zone's name. Plain [EditableText], so the add sheet needs no
 /// Material ancestor.
-class AddMonoInput extends StatelessWidget {
+class AddMonoInput extends StatefulWidget {
   const AddMonoInput({
     super.key,
     required this.controller,
@@ -243,32 +257,51 @@ class AddMonoInput extends StatelessWidget {
   final ValueChanged<String>? onSubmitted;
 
   @override
+  State<AddMonoInput> createState() => _AddMonoInputState();
+}
+
+class _AddMonoInputState extends State<AddMonoInput> {
+  final GlobalKey<EditableTextState> _field = GlobalKey();
+
+  @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.centerLeft,
-      children: [
-        ListenableBuilder(
-          listenable: controller,
-          builder: (context, _) => controller.text.isEmpty
-              ? Text(placeholder, maxLines: 1, style: AddText.monoLabel)
-              : const SizedBox.shrink(),
-        ),
-        EditableText(
-          controller: controller,
-          focusNode: focusNode,
-          style: AddText.fieldName,
-          cursorColor: SpecColors.accent,
-          backgroundCursorColor: SpecColors.ink45,
-          cursorWidth: 2,
-          autocorrect: false,
-          enableSuggestions: false,
-          textCapitalization: textCapitalization,
-          keyboardAppearance: Brightness.dark,
-          textInputAction: textInputAction,
-          maxLines: 1,
-          onSubmitted: onSubmitted,
-        ),
-      ],
+    // A Listener, not a GestureDetector: the text spans the whole row here, so
+    // its own tap recogniser would win every tap and never re-show the
+    // keyboard for a field that is already focused.
+    return Listener(
+      onPointerUp: (_) => _focusOrShowKeyboard(widget.focusNode, _field),
+      behavior: HitTestBehavior.opaque,
+      child: Stack(
+        alignment: Alignment.centerLeft,
+        children: [
+          ListenableBuilder(
+            listenable: widget.controller,
+            builder: (context, _) => widget.controller.text.isEmpty
+                ? Text(
+                    widget.placeholder,
+                    maxLines: 1,
+                    style: AddText.monoLabel,
+                  )
+                : const SizedBox.shrink(),
+          ),
+          EditableText(
+            key: _field,
+            controller: widget.controller,
+            focusNode: widget.focusNode,
+            style: AddText.fieldName,
+            cursorColor: SpecColors.accent,
+            backgroundCursorColor: SpecColors.ink45,
+            cursorWidth: 2,
+            autocorrect: false,
+            enableSuggestions: false,
+            textCapitalization: widget.textCapitalization,
+            keyboardAppearance: Brightness.dark,
+            textInputAction: widget.textInputAction,
+            maxLines: 1,
+            onSubmitted: widget.onSubmitted,
+          ),
+        ],
+      ),
     );
   }
 }
