@@ -1,12 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'package:spec/data/photo_thumbnail.dart';
+import 'package:spec/home/home_icons.dart';
 import 'package:spec/library/library_models.dart';
 import 'package:spec/library/library_tokens.dart';
 import 'package:spec/theme/spec_tokens.dart';
 
 const kLibraryThumbHeight = 84.0;
 const _thumbToName = 7.0;
+
+/// A little past the widest a cell gets on a phone, so `BoxFit.cover` never
+/// upscales.
+const _thumbDecodeEdge = 160.0;
+const _categoryIconSize = 28.0;
 
 /// The column gap is 7, and the spec line pulls itself up by 4 of it.
 const _nameToSpec = 3.0;
@@ -187,15 +194,36 @@ class _Thumb extends StatelessWidget {
         borderRadius: radius,
         border: Border.all(color: LibraryColors.thumbBorder),
       ),
-      // A missing or undecodable image leaves the flat tile: no icon, no
-      // label, no broken-image glyph.
+      // A missing or undecodable image shows its category's outline icon, so
+      // a tile without a picture still reads as an object, not a gap.
       child: switch (item.asset) {
-        final String asset => Image.asset(
-          asset,
+        final String asset => Image(
+          // The bundled pictures are ~1000px; decode them at tile size.
+          image: assetThumbnail(asset, edge: _thumbDecodeEdge),
           fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          errorBuilder: (_, _, _) => _CategoryIcon(item.category),
         ),
-        null => null,
+        null => _CategoryIcon(item.category),
+      },
+    );
+  }
+}
+
+class _CategoryIcon extends StatelessWidget {
+  const _CategoryIcon(this.category);
+
+  final String category;
+
+  @override
+  Widget build(BuildContext context) {
+    const size = _categoryIconSize;
+    const color = SpecColors.ink45;
+    return Center(
+      child: switch (category) {
+        'HOME' => const HomeIcon.house(size: size, color: color),
+        'CAR' => const HomeIcon.car(size: size, color: color),
+        'DEVICES' => const HomeIcon.monitor(size: size, color: color),
+        _ => const HomeIcon.folder(size: size, color: color),
       },
     );
   }

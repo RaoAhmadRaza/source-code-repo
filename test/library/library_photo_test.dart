@@ -13,7 +13,7 @@ const _items = [
     category: 'HOME',
     specLabel: 'MODEL',
     exampleSpec: 'DA29-00020B',
-    asset: 'assets/images/components/filter refg.png',
+    asset: 'assets/images/components/filter refg.jpg',
   ),
   LibraryItem(
     id: 'tap-washer',
@@ -28,12 +28,12 @@ void main() {
   test('an object named after a library item gets its bundled picture', () {
     expect(
       libraryAssetFor('Fridge filter', _items),
-      'assets/images/components/filter refg.png',
+      'assets/images/components/filter refg.jpg',
     );
     // Case and stray spaces from an edit do not break the match.
     expect(
       libraryAssetFor('  fridge FILTER ', _items),
-      'assets/images/components/filter refg.png',
+      'assets/images/components/filter refg.jpg',
     );
   });
 

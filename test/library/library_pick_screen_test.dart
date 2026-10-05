@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spec/home/home_icons.dart';
 import 'package:spec/library/library_cell.dart';
 import 'package:spec/library/library_chrome.dart';
 import 'package:spec/library/library_models.dart';
@@ -687,7 +688,7 @@ void main() {
       expect(find.text('LIBRARY · 88 OBJECTS'), findsOneWidget);
     });
 
-    testWidgets('missing images leave flat tiles and an unchanged grid', (
+    testWidgets('missing images show their category icon, grid unchanged', (
       tester,
     ) async {
       const broken = [
@@ -711,12 +712,44 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.byType(Icon), findsNothing);
+      // One each: the unreadable file falls back the same as no file at all.
+      expect(
+        find.descendant(
+          of: find.byType(LibraryCell),
+          matching: find.byType(HomeIcon),
+        ),
+        findsNWidgets(2),
+      );
       expect(find.text('Ghost'), findsOneWidget);
       expect(find.text('Plain'), findsOneWidget);
       expect(
         tester.getSize(find.byType(LibraryCell).first),
         tester.getSize(find.byType(LibraryCell).last),
       );
+    });
+
+    testWidgets('a bundled picture decodes at tile size, not full size', (
+      tester,
+    ) async {
+      const pictured = [
+        LibraryItem(
+          id: 'filter',
+          name: 'Fridge filter',
+          category: 'HOME',
+          specLabel: 'MODEL',
+          exampleSpec: 'DA29',
+          asset: 'assets/images/components/filter refg.jpg',
+        ),
+      ];
+      await _pump(tester, _screen(items: pictured));
+
+      final image = tester.widget<Image>(
+        find.descendant(
+          of: find.byType(LibraryCell),
+          matching: find.byType(Image),
+        ),
+      );
+      expect(image.image, isA<ResizeImage>());
     });
   });
 

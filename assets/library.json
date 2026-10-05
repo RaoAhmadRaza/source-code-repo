@@ -5,7 +5,7 @@
     "category": "HOME",
     "specLabel": "BASE",
     "exampleSpec": "B22 · E27",
-    "asset": "assets/images/components/bulb.png"
+    "asset": "assets/images/components/bulb.jpg"
   },
   {
     "id": "tyre",
@@ -13,7 +13,7 @@
     "category": "CAR",
     "specLabel": "SIZE",
     "exampleSpec": "205/55 R16",
-    "asset": "assets/images/components/tyre.png"
+    "asset": "assets/images/components/tyre.jpg"
   },
   {
     "id": "cartridge",
@@ -21,7 +21,7 @@
     "category": "DEVICES",
     "specLabel": "MODEL",
     "exampleSpec": "67XL · 305",
-    "asset": "assets/images/components/ink cartridge.png"
+    "asset": "assets/images/components/ink cartridge.jpg"
   },
   {
     "id": "water-filter",
@@ -50,7 +50,7 @@
     "category": "DEVICES",
     "specLabel": "CAPACITY",
     "exampleSpec": "32GB · V30",
-    "asset": "assets/images/components/sd card.png"
+    "asset": "assets/images/components/sd card.jpg"
   },
   {
     "id": "bolt",
@@ -114,7 +114,7 @@
     "category": "HOME",
     "specLabel": "MODEL",
     "exampleSpec": "DA29-00020B",
-    "asset": "assets/images/components/filter refg.png"
+    "asset": "assets/images/components/filter refg.jpg"
   },
   {
     "id": "tap-washer",
@@ -556,7 +556,7 @@
     "category": "CLOTHING",
     "specLabel": "SHOE",
     "exampleSpec": "UK 9 · EU 43",
-    "asset": "assets/images/components/sneakers.png"
+    "asset": "assets/images/components/sneakers.jpg"
   },
   {
     "id": "trainers",
