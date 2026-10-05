@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spec/add/add_flow_sheet.dart';
+import 'package:spec/add/add_icons.dart';
 import 'package:spec/add/add_sheet_route.dart';
 import 'package:spec/add/add_sheet_shell.dart';
 import 'package:spec/add/add_tokens.dart';
+import 'package:spec/add/add_value_field.dart';
 import 'package:spec/add/add_what_sheet.dart';
 import 'package:spec/theme/spec_layout.dart';
 
@@ -165,6 +167,63 @@ void main() {
       // Assert
       expect(sheet.width, lessThanOrEqualTo(SpecLayout.maxContentWidth));
       expect(sheet.center.dx, closeTo(canvas.width / 2, 0.5));
+    });
+
+    // A 360x640 Android phone with Gboard's suggestion strip: the layout a
+    // tester saw lose the heading while typing a field name.
+    testWidgets('the heading stays on screen while typing a field name', (
+      tester,
+    ) async {
+      // Arrange
+      const canvas = Size(360, 640);
+      tester.view
+        ..physicalSize = canvas * 3
+        ..devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: canvas,
+            viewInsets: EdgeInsets.only(bottom: 330),
+          ),
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => GestureDetector(
+                onTap: () => showAddFields(
+                  context,
+                  type: AddType.device,
+                  zones: const ['Kitchen'],
+                  onSave: (_) {},
+                ),
+                child: const Center(child: Text('HOME')),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('HOME'));
+      await tester.pump();
+      await tester.pump(_settle);
+
+      // Act
+      await tester.tap(find.text('OTHER').first);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.byType(AddMonoInput));
+      await tester.pump(_settle);
+
+      // Assert
+      for (final text in ['STEP 2 / 3', 'WHAT DO YOU NEED TO REMEMBER?']) {
+        expect(
+          tester.getTopLeft(find.text(text)).dy,
+          greaterThanOrEqualTo(0),
+          reason: '$text scrolled off the top',
+        );
+      }
+      expect(
+        tester.getBottomLeft(find.byType(AddMonoInput)).dy,
+        lessThanOrEqualTo(canvas.height - 330),
+      );
     });
   });
 

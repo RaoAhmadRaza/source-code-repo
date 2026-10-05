@@ -11,6 +11,7 @@ import 'package:spec/add/add_icons.dart';
 import 'package:spec/add/add_sheet_shell.dart';
 import 'package:spec/add/add_tokens.dart';
 import 'package:spec/add/add_what_sheet.dart';
+import 'package:spec/theme/spec_layout.dart';
 
 /// Where step 05's sheet anchors its top edge.
 const kFieldsSheetTop = 96.0;
@@ -25,8 +26,15 @@ const _maxSheetFraction = 0.92;
 /// The fraction only binds above roughly 1200pt of height; below that the
 /// subtraction is already the smaller of the two. Clamped at zero so a
 /// viewport shorter than the peek cannot ask for a negative height.
+///
+/// With the keyboard up the peek goes: the room above the keyboard is what
+/// keeps the heading, the focused field and SAVE on screen together, and
+/// 96pt of it is too much to spend on a glimpse of Home.
 double addFieldsSheetHeight(BuildContext context) {
   final height = MediaQuery.sizeOf(context).height;
+  if (MediaQuery.viewInsetsOf(context).bottom > 0) {
+    return math.max(0.0, height - SpecLayout.topInset(context, design: 0));
+  }
   return math.max(
     0.0,
     math.min(height - kFieldsSheetTop, height * _maxSheetFraction),
