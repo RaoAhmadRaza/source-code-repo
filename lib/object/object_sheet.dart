@@ -169,7 +169,11 @@ class _ObjectSheetState extends State<_ObjectSheet> {
         fill: ObjectColors.barFill,
         borderColor: ObjectColors.barBorder,
         topHighlight: ObjectColors.barHighlight,
-        padding: _sheetPadding,
+        // Edge-to-edge Android draws the sheet under its navigation bar, so
+        // the design's 34 is a floor, not the inset.
+        padding: _sheetPadding.copyWith(
+          bottom: SpecLayout.bottomInset(context, design: _sheetPadding.bottom),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
