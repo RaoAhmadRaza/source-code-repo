@@ -24,13 +24,14 @@ The answer is a short string of characters you have looked up five times already
 <br>
 
 <div align="center">
-<img src="docs/images/01-welcome.png" width="31%" alt="Welcome">
-<img src="docs/images/02-home.png" width="31%" alt="Home">
-<img src="docs/images/03-capture.png" width="31%" alt="Capture">
+<img src="docs/images/01-welcome.jpg" width="24%" alt="Your things, remembered">
+<img src="docs/images/02-home.jpg" width="24%" alt="Every size, at a glance">
+<img src="docs/images/03-capture.jpg" width="24%" alt="One number. That's it">
+<img src="docs/images/04-detail.jpg" width="24%" alt="Know when it's due">
 <br>
-<img src="docs/images/04-detail.png" width="31%" alt="Object detail">
-<img src="docs/images/05-search.png" width="31%" alt="Search">
-<img src="docs/images/06-zones.png" width="31%" alt="Zones">
+<img src="docs/images/05-search.jpg" width="24%" alt="Right there in the aisle">
+<img src="docs/images/06-zones.jpg" width="24%" alt="Everything in its place">
+<img src="docs/images/07-private.jpg" width="24%" alt="Yours. Only yours">
 </div>
 
 <br>
