@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'app_info.g.dart';
 
-/// `Cotter 1.1.0 (5)`: the version and build the footer of Settings shows.
+/// `Cotter 1.2.0 (6)`: the version and build the footer of Settings shows.
 ///
 /// Read from the bundle rather than a constant so it can never drift from the
 /// build the user is actually running. Kept alive: it cannot change while the

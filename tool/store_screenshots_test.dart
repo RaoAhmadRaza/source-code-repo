@@ -307,7 +307,7 @@ Future<GoRouter> _boot(
       photoStoreProvider.overrideWith((ref) async => store),
       reminderSchedulerProvider.overrideWithValue(_NoReminders()),
       // Both ask the platform, and there is none here.
-      appVersionProvider.overrideWith((ref) async => 'Cotter 1.1.0 (5)'),
+      appVersionProvider.overrideWith((ref) async => 'Cotter 1.2.0 (6)'),
       storageBytesProvider.overrideWith((ref) async => 2202009),
       if (isOnboarded) onboardingCompletedProvider.overrideWith(_Onboarded.new),
     ],

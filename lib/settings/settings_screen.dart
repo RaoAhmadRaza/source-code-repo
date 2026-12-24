@@ -54,7 +54,7 @@ class SettingsScreen extends StatefulWidget {
     required this.onDeleteEverything,
   });
 
-  /// `Cotter 1.1.0 (5)`.
+  /// `Cotter 1.2.0 (6)`.
   final String version;
 
   /// What the title line and the two count cards read.

@@ -55,7 +55,7 @@ abstract final class SettingsText {
     color: SpecColors.ink62,
   );
 
-  /// `Cotter 1.1.0 (5)` under `ABOUT`.
+  /// `Cotter 1.2.0 (6)` under `ABOUT`.
   static const rowVersion = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 10,
