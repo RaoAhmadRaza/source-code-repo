@@ -8,7 +8,7 @@
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.47-0468D7?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-0C1A3A?style=flat-square)](#)
-[![Tests](https://img.shields.io/badge/tests-598%20passing-1D3BFF?style=flat-square&labelColor=0C1A3A)](#testing)
+[![Tests](https://img.shields.io/badge/tests-599%20passing-1D3BFF?style=flat-square&labelColor=0C1A3A)](#testing)
 [![Offline](https://img.shields.io/badge/data-100%25%20on--device-1D3BFF?style=flat-square&labelColor=0C1A3A)](#privacy)
 
 </div>
@@ -109,7 +109,7 @@ Requires Flutter 3.47 or newer. Android minSdk 24, targetSdk 36.
 
 ## Testing
 
-598 tests cover the data layer, providers, routing and every screen.
+599 tests cover the data layer, providers, routing and every screen.
 
 ```bash
 flutter analyze
