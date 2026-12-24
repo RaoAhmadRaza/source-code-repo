@@ -8,7 +8,7 @@ import 'package:spec/theme/spec_tokens.dart';
 import 'package:spec/widgets/square_caret_field.dart';
 
 /// 07 and 08 draw the same pill, so a push between them flies it onto itself:
-/// it holds its place and its lime border, and only its contents change.
+/// it holds its place and its cobalt border, and only its contents change.
 const kLibrarySearchTag = 'library-search';
 
 /// CSS `blur(30px)` is a 15pt sigma.

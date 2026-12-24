@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 /// Keeps Material's typography out of a [TextField].
 ///
 /// A text field merges its style onto the theme's `bodyLarge` (`titleMedium`
-/// before Material 3), and that carries a 1.5 line height. Every SPEC style
+/// before Material 3), and that carries a 1.5 line height. Every Cotter style
 /// leaves height unset so the font's own metrics apply, the way CSS `normal`
 /// does — so the merge would make each field taller than the design.
 class PlainFieldTheme extends StatelessWidget {

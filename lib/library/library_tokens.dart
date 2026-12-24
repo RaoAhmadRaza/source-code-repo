@@ -4,32 +4,32 @@ import 'package:spec/theme/spec_tokens.dart';
 
 /// Screen 07's own surfaces, lifted from `SPEC Screens.dc.html`.
 ///
-/// The step pill, `CANCEL`, the search pill's shell and the lime button are
+/// The step pill, `CANCEL`, the search pill's shell and the cobalt button are
 /// Search's, and are reused from there rather than restated.
 abstract final class LibraryColors {
-  /// Unselected filter chips: `rgba(255,255,255,0.05)` on `0.14`.
-  static const chipFill = Color(0x0DFFFFFF);
-  static const chipBorder = Color(0x24FFFFFF);
+  /// Unselected filter chips.
+  static const chipFill = Color(0x8CFFFFFF);
+  static const chipBorder = Color(0x240C1A3A);
 
   /// The selected chip keeps a border the colour of its fill, so the two
   /// states have identical geometry and the row never reflows.
-  static const chipBorderSelected = Color(0x00D7FF3E);
+  static const chipBorderSelected = Color(0x001D3BFF);
 
   /// The rule above the grid, heavier than Search's.
-  static const ruleStrong = Color(0x24FFFFFF);
+  static const ruleStrong = Color(0x240C1A3A);
 
   /// Library thumbs.
-  static const thumbBorder = Color(0x1FFFFFFF);
+  static const thumbBorder = Color(0x1F0C1A3A);
 
   /// The floating `ADD YOUR OWN` bar.
-  static const barFill = Color(0x14FFFFFF);
-  static const barBorder = Color(0x29FFFFFF);
-  static const barHighlight = Color(0x38FFFFFF);
-  static const barShadow = Color(0x8C000000);
+  static const barFill = Color(0xD9FFFFFF);
+  static const barBorder = Color(0x290C1A3A);
+  static const barHighlight = Color(0xCCFFFFFF);
+  static const barShadow = Color(0x240C1A3A);
 
-  /// `SHOW ALL`, a lime outline rather than a lime fill.
-  static const showAllFill = Color(0x14D7FF3E);
-  static const showAllBorder = Color(0x66D7FF3E);
+  /// `SHOW ALL`, a cobalt outline rather than a cobalt fill.
+  static const showAllFill = Color(0x141D3BFF);
+  static const showAllBorder = Color(0x661D3BFF);
 }
 
 /// Letter spacing is absolute points, so the design's `em` values are
@@ -134,7 +134,7 @@ abstract final class LibraryText {
     color: SpecColors.ink,
   );
 
-  /// 10pt / 0.18em in lime.
+  /// 10pt / 0.18em in cobalt.
   static const showAll = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 10,

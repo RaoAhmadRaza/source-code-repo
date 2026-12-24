@@ -7,41 +7,41 @@ import 'package:spec/theme/spec_tokens.dart';
 /// The ink levels live in [SpecColors] with every other one; what is here is
 /// the handful of fills, borders and rules that only Search draws.
 abstract final class SearchColors {
-  /// The `SPEC` pill: `rgba(255,255,255,0.07)` on `rgba(255,255,255,0.16)`.
-  static const specPillFill = Color(0x12FFFFFF);
-  static const specPillBorder = Color(0x29FFFFFF);
+  /// The `COTTER` pill.
+  static const specPillFill = Color(0xA6FFFFFF);
+  static const specPillBorder = Color(0x290C1A3A);
 
   /// `CANCEL` sits a shade behind it.
-  static const cancelFill = Color(0x0FFFFFFF);
-  static const cancelBorder = Color(0x24FFFFFF);
+  static const cancelFill = Color(0x99FFFFFF);
+  static const cancelBorder = Color(0x240C1A3A);
 
   /// The search pill's two border states. The Hero flight lerps between them,
-  /// which is how focus reads as the lime arriving.
-  static const pillBorderFocused = Color(0x80D7FF3E);
-  static const pillBorderBlurred = Color(0x33FFFFFF);
+  /// which is how focus reads as the cobalt arriving.
+  static const pillBorderFocused = Color(0x801D3BFF);
+  static const pillBorderBlurred = Color(0x330C1A3A);
 
-  static const pillTop = Color(0x29FFFFFF);
-  static const pillBottom = Color(0x12FFFFFF);
-  static const pillHighlight = Color(0x4DFFFFFF);
-  static const pillShadow = Color(0x73000000);
+  static const pillTop = Color(0xF2FFFFFF);
+  static const pillBottom = Color(0xA6FFFFFF);
+  static const pillHighlight = Color(0xCCFFFFFF);
+  static const pillShadow = Color(0x1E0C1A3A);
 
   /// The count row's bottom border, heavier than the list's dividers.
-  static const rule = Color(0x1AFFFFFF);
+  static const rule = Color(0x1A0C1A3A);
 
   /// Between results, and under each zone row.
-  static const hairline = Color(0x12FFFFFF);
+  static const hairline = Color(0x120C1A3A);
 
   /// Result thumbs: a flat tile, never an icon or a label.
-  static const thumbBorder = Color(0x24FFFFFF);
+  static const thumbBorder = Color(0x240C1A3A);
 
   /// Recent query chips carry a border and no fill.
-  static const chipBorder = Color(0x1FFFFFFF);
+  static const chipBorder = Color(0x1F0C1A3A);
 
-  /// `0 14 34 rgba(215,255,62,0.20)` under the lime call to action.
-  static const buttonShadow = Color(0x33D7FF3E);
+  /// `0 14 34` under the cobalt call to action.
+  static const buttonShadow = Color(0x331D3BFF);
 
   /// The flash a row shows while it is held, before it opens.
-  static const rowPress = Color(0x0AFFFFFF);
+  static const rowPress = Color(0x0A0C1A3A);
 }
 
 /// Text styles unique to screen 02.
@@ -49,7 +49,7 @@ abstract final class SearchColors {
 /// Letter spacing is absolute points in Flutter, so the design's `em` values
 /// are pre-multiplied by their font size.
 abstract final class SearchText {
-  /// `SPEC` and `CANCEL` are metrically identical to two onboarding styles,
+  /// `COTTER` and `CANCEL` are metrically identical to two onboarding styles,
   /// so they are the same constants rather than copies that could drift.
   static const specPill = SpecText.pill;
   static const cancelPill = SpecText.skip;
@@ -102,7 +102,7 @@ abstract final class SearchText {
     color: SpecColors.ink62,
   );
 
-  /// 26pt / 600 / -0.04em. The best match's copy of this is lime.
+  /// 26pt / 600 / -0.04em. The best match's copy of this is cobalt.
   static const spec = TextStyle(
     fontFamily: SpecFonts.display,
     fontWeight: FontWeight.w600,
@@ -140,7 +140,7 @@ abstract final class SearchText {
   /// The body under it is the shared 15pt copy style.
   static const emptyBody = SpecText.bodyCopy;
 
-  /// The lime button's label is metrically the onboarding one.
+  /// The cobalt button's label is metrically the onboarding one.
   static const button = SpecText.nextButton;
 
   /// 15pt mono, a zone's count on the browse list.
@@ -150,7 +150,7 @@ abstract final class SearchText {
     color: SpecColors.ink60,
   );
 
-  /// 9.5pt mono on lime, the scope chip inside the pill.
+  /// 9.5pt mono on cobalt, the scope chip inside the pill.
   static const scopeChip = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 9.5,

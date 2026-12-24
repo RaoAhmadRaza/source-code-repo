@@ -41,7 +41,7 @@ class SheetItem {
   final String label;
   final VoidCallback onTap;
 
-  /// The only non-lime accent in the app, used nowhere else.
+  /// The only non-cobalt accent in the app, used nowhere else.
   final bool isDestructive;
 
   /// Asks inside the sheet rather than stacking a dialog on top of it.
@@ -214,7 +214,7 @@ class _Handle extends StatelessWidget {
       size: _handleSize,
       child: const DecoratedBox(
         decoration: BoxDecoration(
-          color: ObjectColors.barHighlight,
+          color: ObjectColors.sheetHandle,
           borderRadius: BorderRadius.all(Radius.circular(999)),
         ),
       ),

@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 part 'spec_database.g.dart';
 
-/// SPEC's local store. There is no server, so this is the whole backend.
+/// Cotter's local store. There is no server, so this is the whole backend.
 @DriftDatabase(include: {'tables.drift', 'queries.drift'})
 class SpecDatabase extends _$SpecDatabase {
   SpecDatabase(super.e);
@@ -44,5 +44,6 @@ Future<SpecDatabase> openSpecDatabase() async =>
 /// Where [openSpecDatabase] keeps the database, so Settings can weigh it.
 Future<File> specDatabaseFile() async {
   final directory = await getApplicationDocumentsDirectory();
+  // The app's first name. Renaming the file would orphan everyone's data.
   return File(p.join(directory.path, 'spec.sqlite'));
 }

@@ -16,7 +16,7 @@ const _bandWidth = 70.0;
 /// band parked off screen.
 const _sweepEnd = 0.6;
 
-/// The primary lime button, with a highlight band sweeping across it.
+/// The primary cobalt button, with a highlight band sweeping across it.
 ///
 /// [shine] drives the band and is expected to repeat without reversing. The
 /// band is clipped to the button, so a stopped controller parks it out of view.

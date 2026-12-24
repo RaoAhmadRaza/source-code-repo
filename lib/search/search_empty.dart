@@ -87,7 +87,7 @@ class SearchNoMatchBody extends StatelessWidget {
           'You can add it now.',
         ),
         const SizedBox(height: _bodyToButton),
-        SearchLimeButton(label: 'ADD IT INSTEAD', onTap: onAdd),
+        SearchAccentButton(label: 'ADD IT INSTEAD', onTap: onAdd),
         if (recents.isNotEmpty) ...[
           const SizedBox(height: _buttonToChips),
           RecentChips(queries: recents, onTap: onRecent),
@@ -118,7 +118,7 @@ class SearchZoneEmptyBody extends StatelessWidget {
           'remember about it.',
         ),
         const SizedBox(height: _bodyToButton),
-        SearchLimeButton(label: 'ADD TO ${zone.toUpperCase()}', onTap: onAdd),
+        SearchAccentButton(label: 'ADD TO ${zone.toUpperCase()}', onTap: onAdd),
       ],
     );
   }
@@ -204,8 +204,8 @@ class _ZoneRow extends StatelessWidget {
 }
 
 /// The one action an empty state offers.
-class SearchLimeButton extends StatelessWidget {
-  const SearchLimeButton({super.key, required this.label, this.onTap});
+class SearchAccentButton extends StatelessWidget {
+  const SearchAccentButton({super.key, required this.label, this.onTap});
 
   final String label;
   final VoidCallback? onTap;

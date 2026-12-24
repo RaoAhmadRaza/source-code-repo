@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- SPEC collects nothing and tracks nobody. The two empty arrays below are
+	<!-- Cotter collects nothing and tracks nobody. The two empty arrays below are
 	     deliberately present rather than omitted: an empty array declares
 	     "none", where a missing key declares nothing at all. -->
 	<key>NSPrivacyTracking</key>

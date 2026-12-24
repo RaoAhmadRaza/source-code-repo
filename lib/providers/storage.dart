@@ -7,7 +7,7 @@ import 'package:spec/settings/storage_size.dart';
 
 part 'storage.g.dart';
 
-/// Bytes SPEC keeps on this device: the database file and every photo.
+/// Bytes Cotter keeps on this device: the database file and every photo.
 ///
 /// Watches the archive counts so it weighs again whenever an object or a
 /// photo comes or goes, instead of showing the size the page opened with.

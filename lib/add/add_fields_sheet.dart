@@ -674,7 +674,7 @@ class _AddFieldsSheetState extends State<AddFieldsSheet>
                     cursorColor: SpecColors.accent,
                     backgroundCursorColor: SpecColors.ink45,
                     cursorWidth: 2,
-                    keyboardAppearance: Brightness.dark,
+                    keyboardAppearance: Brightness.light,
                     textCapitalization: TextCapitalization.sentences,
                     textInputAction: TextInputAction.done,
                     inputFormatters: [

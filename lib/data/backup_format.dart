@@ -5,7 +5,10 @@ import 'package:spec/data/models/spec_models.dart';
 import 'package:spec/data/zone_repository.dart';
 
 /// The `format` key. Kept from the loose-file export it replaces, so a
-/// backup made before zips still reads as SPEC's own.
+/// backup made before zips still reads as Cotter's own.
+///
+/// Still says `spec`, the app's first name: changing it would lock out every
+/// backup made before the rename.
 const kBackupFormat = 'spec-export';
 
 /// Bumped whenever the JSON shape changes. Version 2 added `notes`.
@@ -25,10 +28,10 @@ const kMaxBackupObjects = 10000;
 const kMaxBackupAttributes = 50;
 const kMaxBackupPhotosPerObject = 20;
 
-/// What SPEC itself writes. Anything else is not a photo it could show.
+/// What Cotter itself writes. Anything else is not a photo it could show.
 const kBackupPhotoExtensions = {'.jpg', '.jpeg', '.png', '.heic', '.webp'};
 
-/// A backup SPEC cannot read: not a zip, not a SPEC backup, from a newer
+/// A backup Cotter cannot read: not a zip, not a Cotter backup, from a newer
 /// version, or damaged. [reason] is written for the person reading it.
 class BackupFormatException implements Exception {
   const BackupFormatException(this.reason);
@@ -167,15 +170,15 @@ Map<String, Object?> encodeBackup({
 /// nothing is partially accepted.
 DecodedBackup decodeBackup(Object? json) {
   if (json is! Map<String, Object?> || json['format'] != kBackupFormat) {
-    throw const BackupFormatException('This file is not a SPEC backup.');
+    throw const BackupFormatException('This file is not a Cotter backup.');
   }
   final version = json['version'];
   if (version is! int || version < 1) {
-    throw const BackupFormatException('This file is not a SPEC backup.');
+    throw const BackupFormatException('This file is not a Cotter backup.');
   }
   if (version > kBackupVersion) {
     throw const BackupFormatException(
-      'This backup is from a newer version of SPEC.',
+      'This backup is from a newer version of Cotter.',
     );
   }
 
@@ -190,7 +193,7 @@ DecodedBackup decodeBackup(Object? json) {
   );
 }
 
-/// True for a bare file name SPEC could have written: no folders, no way
+/// True for a bare file name Cotter could have written: no folders, no way
 /// out of the photos directory, and an image extension.
 bool isBackupPhotoName(String name) {
   if (name.isEmpty || name.startsWith('.')) return false;
@@ -266,7 +269,7 @@ BackupObject _decodeObject(Object? raw) {
     _damaged('the notes on "$name" are too long');
   }
   final specValue = raw['specValue'];
-  if (specValue is! String) _damaged('"$name" has no spec');
+  if (specValue is! String) _damaged('"$name" has no detail');
 
   return BackupObject(
     name: name,
@@ -314,7 +317,7 @@ String? _zoneName(Object? raw) {
 
 List<Object?> _list(Object? raw, String what, int max) {
   if (raw is! List<Object?>) _damaged('$what is not a list');
-  if (raw.length > max) _damaged('it holds more $what than SPEC allows');
+  if (raw.length > max) _damaged('it holds more $what than Cotter allows');
   return raw;
 }
 

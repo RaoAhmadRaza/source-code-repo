@@ -217,7 +217,7 @@ class SearchPillContent extends StatelessWidget {
 /// The zone Search is narrowed to, and the `×` that widens it again.
 ///
 /// The name is the far end of the Collections row's Hero, so the label paints
-/// its own lime fill and padding: a fill drawn here would sit still while the
+/// its own cobalt fill and padding: a fill drawn here would sit still while the
 /// name flies into it. The `×` stays outside the Hero, since it has no twin
 /// on the row to fly from, and so sits on the glass beside the chip, in ink.
 class _ScopeChip extends StatelessWidget {

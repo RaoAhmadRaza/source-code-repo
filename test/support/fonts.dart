@@ -14,7 +14,7 @@ const _families = <String, List<String>>{
   'GeistMono': ['assets/fonts/GeistMono-Regular.ttf'],
 };
 
-/// Loads SPEC's own fonts into a widget test.
+/// Loads Cotter's own fonts into a widget test.
 ///
 /// Without this the test framework substitutes a font whose metrics are not
 /// the designer's, and a layout authored to the point against a fixed canvas

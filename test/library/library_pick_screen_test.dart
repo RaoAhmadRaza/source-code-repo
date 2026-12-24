@@ -89,7 +89,7 @@ LibraryPickScreen _screen({
   initialQuery: initialQuery,
 );
 
-/// The chip whose label is [label], and whether it wears the lime fill.
+/// The chip whose label is [label], and whether it wears the cobalt fill.
 bool _isChipLit(WidgetTester tester, String label) {
   final container = tester.widget<Container>(
     find.ancestor(of: find.text(label), matching: find.byType(Container)).first,
@@ -470,19 +470,19 @@ void main() {
       expect(_isChipLit(tester, 'HOME'), isTrue);
     });
 
-    testWidgets('only two lime fills: the lit chip and ADD YOUR OWN', (
+    testWidgets('only two cobalt fills: the lit chip and ADD YOUR OWN', (
       tester,
     ) async {
       await _pump(tester, _screen());
 
-      final limeFills = tester
+      final accentFills = tester
           .widgetList<Container>(find.byType(Container))
           .where(
             (c) =>
                 c.decoration is BoxDecoration &&
                 (c.decoration! as BoxDecoration).color == SpecColors.accent,
           );
-      expect(limeFills, hasLength(2));
+      expect(accentFills, hasLength(2));
     });
 
     testWidgets('a cell that survives a filter travels to its new slot', (
@@ -509,7 +509,7 @@ void main() {
   });
 
   group('the search pill', () {
-    testWidgets('arrives white and turns lime on focus', (tester) async {
+    testWidgets('arrives ink and turns cobalt on focus', (tester) async {
       await _pump(tester, _screen());
 
       SearchPillShell shell() =>

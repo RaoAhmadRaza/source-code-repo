@@ -44,22 +44,20 @@ const kCardRadii = <BorderRadius>[
   ),
 ];
 
-/// The scrim is what makes a white spec readable over any photograph, so it
+/// The scrim is what makes a light spec readable over any photograph, so it
 /// runs corner to corner rather than top to bottom.
 const _scrimAngle = 105.0;
-const _addScrimAngle = 115.0;
 
 /// The first tile's scrim is a shade denser than the rest.
 const _leadScrimStops = [0.20, 0.62, 1.0];
 const _scrimStops = [0.18, 0.65, 1.0];
-const _addScrimStops = [0.25, 0.70, 1.0];
 
 const _cardBlur = 14.0;
 
-/// The DUE chip is the zone chip in lime: the accent already means "act on
-/// this" everywhere else in the app, so it needs no colour of its own.
+/// The DUE chip is the zone chip filled with the accent, which already means
+/// "act on this" everywhere else in the app. A fill rather than cobalt text,
+/// because cobalt on a dark photograph cannot be read.
 const _chipGap = 6.0;
-final _dueChipText = HomeText.zoneChip.copyWith(color: SpecColors.accent);
 
 /// One object tile: photo, diagonal scrim, and the spec as the hero.
 class ObjectCard extends StatelessWidget {
@@ -125,7 +123,7 @@ class ObjectCard extends StatelessWidget {
                       ),
                       if (object.isDue) ...[
                         const SizedBox(width: _chipGap),
-                        _ZoneChip('DUE', style: _dueChipText),
+                        const _ZoneChip('DUE', fill: SpecColors.accent),
                       ],
                     ],
                   ),
@@ -199,15 +197,7 @@ class AddCard extends StatelessWidget {
     return _CardShell(
       radius: kCardRadii[3],
       photo: null,
-      scrim: _scrimGradient(
-        angle: _addScrimAngle,
-        stops: _addScrimStops,
-        colors: const [
-          HomeColors.scrimNearSoft,
-          HomeColors.scrimMid,
-          HomeColors.scrimFarSoft,
-        ],
-      ),
+      tile: HomeColors.addCardFill,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
@@ -226,9 +216,10 @@ class _CardShell extends StatelessWidget {
   const _CardShell({
     required this.radius,
     required this.photo,
-    required this.scrim,
     required this.onTap,
     required this.child,
+    this.tile = HomeColors.cardTile,
+    this.scrim,
     this.photoHeroTag,
   });
 
@@ -237,7 +228,10 @@ class _CardShell extends StatelessWidget {
 
   /// Set on object cards, whose photo flies into screen 03.
   final String? photoHeroTag;
-  final Gradient scrim;
+
+  /// Shows wherever there is no photo.
+  final Color tile;
+  final Gradient? scrim;
   final VoidCallback onTap;
   final Widget child;
 
@@ -251,7 +245,7 @@ class _CardShell extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             // A missing photo is a flat tile: no icon, no label.
-            color: SpecColors.tile,
+            color: tile,
             borderRadius: radius,
             border: Border.all(color: HomeColors.cardBorder),
           ),
@@ -269,11 +263,12 @@ class _CardShell extends StatelessWidget {
                       excludeFromSemantics: true,
                     ),
                   ),
-                IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(gradient: scrim),
+                if (scrim != null)
+                  IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(gradient: scrim),
+                    ),
                   ),
-                ),
                 child,
               ],
             ),
@@ -305,24 +300,24 @@ LinearGradient _scrimGradient({
 }
 
 class _ZoneChip extends StatelessWidget {
-  const _ZoneChip(this.label, {this.style = HomeText.zoneChip});
+  const _ZoneChip(this.label, {this.fill = HomeColors.zoneChipFill});
 
   final String label;
-  final TextStyle style;
+  final Color fill;
 
   @override
   Widget build(BuildContext context) {
     return GlassSurface(
       borderRadius: BorderRadius.circular(999),
       blur: _cardBlur,
-      fill: HomeColors.zoneChipFill,
+      fill: fill,
       borderColor: HomeColors.zoneChipBorder,
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
       child: Text(
         label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: style,
+        style: HomeText.zoneChip,
       ),
     );
   }
@@ -345,7 +340,11 @@ class _DotsButton extends StatelessWidget {
         child: const SizedBox.square(
           dimension: 26,
           child: Center(
-            child: HomeDots(dotSize: 2.5, gap: 2.5, color: SpecColors.ink85),
+            child: HomeDots(
+              dotSize: 2.5,
+              gap: 2.5,
+              color: SpecColors.onPhoto85,
+            ),
           ),
         ),
       ),
@@ -398,7 +397,7 @@ class _ArrowCircle extends StatelessWidget {
         border: Border.all(color: HomeColors.arrowBorder),
       ),
       child: const Center(
-        child: HomeIcon.arrow(size: 11, color: SpecColors.ink90),
+        child: HomeIcon.arrow(size: 11, color: SpecColors.onPhoto),
       ),
     );
   }

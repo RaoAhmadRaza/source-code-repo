@@ -28,7 +28,7 @@ part 'backup.g.dart';
 /// net costs nothing.
 @visibleForTesting
 const backupTypeGroup = XTypeGroup(
-  label: 'SPEC backup',
+  label: 'Cotter backup',
   extensions: ['zip'],
   mimeTypes: [
     'application/zip',
@@ -64,7 +64,7 @@ class BackupActions extends _$BackupActions {
   Future<bool> exportAndShare({Rect? origin}) async {
     final service = await ref.read(backupServiceProvider.future);
     final temp = await getTemporaryDirectory();
-    final folder = Directory(p.join(temp.path, 'spec-backup'));
+    final folder = Directory(p.join(temp.path, 'cotter-backup'));
     // A previous backup must not be the file that gets shared.
     if (folder.existsSync()) await folder.delete(recursive: true);
     await folder.create(recursive: true);
@@ -73,7 +73,7 @@ class BackupActions extends _$BackupActions {
     final result = await SharePlus.instance.share(
       ShareParams(
         files: [XFile(zip.path)],
-        subject: 'SPEC backup',
+        subject: 'Cotter backup',
         sharePositionOrigin: origin,
       ),
     );

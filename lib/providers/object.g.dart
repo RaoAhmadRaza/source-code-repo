@@ -74,7 +74,7 @@ final class ObjectViewProvider
   }
 }
 
-String _$objectViewHash() => r'bc948b88a7b655760d1d8ca4998cd0207714bc1c';
+String _$objectViewHash() => r'5c67ec7d543964e2ebccf308dbbb9cbff250c705';
 
 /// Everything screen 03 renders for one object, live: stamping REPLACED or
 /// saving an edit rewrites the row, and the screen follows it with no manual

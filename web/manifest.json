@@ -1,11 +1,11 @@
 {
-    "name": "spec",
-    "short_name": "spec",
+    "name": "Cotter",
+    "short_name": "Cotter",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#EEF2F8",
+    "theme_color": "#EEF2F8",
+    "description": "The exact bulb, filter, tyre or ink for everything you own.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

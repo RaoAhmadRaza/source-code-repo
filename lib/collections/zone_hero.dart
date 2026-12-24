@@ -8,12 +8,12 @@ import 'package:spec/theme/spec_tokens.dart';
 /// name, which is why the tag is not the row id.
 String zoneHeroTag(String name) => 'zone-${name.toLowerCase()}';
 
-/// The lime fill fades in over the back half of the flight.
+/// The cobalt fill fades in over the back half of the flight.
 const _fillFadeStart = 0.5;
 
 const _chipPadding = EdgeInsets.symmetric(horizontal: 10, vertical: 5);
 
-/// The scope chip's label: 9.5pt mono on lime, as Search draws it.
+/// The scope chip's label: 9.5pt mono on cobalt, as Search draws it.
 const _chipText = TextStyle(
   fontFamily: SpecFonts.mono,
   fontSize: 9.5,
@@ -22,7 +22,7 @@ const _chipText = TextStyle(
 );
 
 /// A zone's name as either end of the Collections → Search flight draws it:
-/// the 26pt row name, or Search's lime scope chip.
+/// the 26pt row name, or Search's cobalt scope chip.
 class ZoneHeroLabel extends StatelessWidget {
   const ZoneHeroLabel({super.key, required this.name, this.isChip = false});
 

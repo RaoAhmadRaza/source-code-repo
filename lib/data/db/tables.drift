@@ -1,4 +1,4 @@
--- SPEC's whole store. Written as SQL rather than the Dart DSL because
+-- Cotter's whole store. Written as SQL rather than the Dart DSL because
 -- COLLATE NOCASE uniqueness, composite indices and ON DELETE cascades are
 -- native here and awkward there.
 

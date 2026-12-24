@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/images/banner.png" alt="SPEC — remember the specs, forget the search" width="100%">
+<img src="docs/images/banner.png" alt="Cotter — keep the details, lose the guesswork" width="100%">
 
 <br>
 
 **The exact bulb, filter, tyre or ink for everything you own. Always at hand.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.47-0468D7?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-111111?style=flat-square)](#)
-[![Tests](https://img.shields.io/badge/tests-467%20passing-CCFF00?style=flat-square&labelColor=111111)](#testing)
-[![Offline](https://img.shields.io/badge/data-100%25%20on--device-CCFF00?style=flat-square&labelColor=111111)](#privacy)
+[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-0C1A3A?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-598%20passing-1D3BFF?style=flat-square&labelColor=0C1A3A)](#testing)
+[![Offline](https://img.shields.io/badge/data-100%25%20on--device-1D3BFF?style=flat-square&labelColor=0C1A3A)](#privacy)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 You are standing in the shop. Which bulb fits the hallway lamp? Was the fridge filter a DA29 or an LT1000? What size were the front tyres?
 
-The answer is a short string of characters you have looked up five times already. SPEC is where you put it the first time.
+The answer is a short string of characters you have looked up five times already. Cotter is where you put it the first time.
 
 <br>
 
@@ -49,7 +49,7 @@ The answer is a short string of characters you have looked up five times already
 
 ## Privacy
 
-SPEC has **no internet permission**. It cannot phone home even if it wanted to.
+Cotter has **no internet permission**. It cannot phone home even if it wanted to.
 
 - Objects, photos, zones and reminders live in the app's private storage
 - Reminders are scheduled on the device, never through a push server
@@ -109,7 +109,7 @@ Requires Flutter 3.47 or newer. Android minSdk 24, targetSdk 36.
 
 ## Testing
 
-467 tests cover the data layer, providers, routing and every screen.
+598 tests cover the data layer, providers, routing and every screen.
 
 ```bash
 flutter analyze
@@ -126,7 +126,8 @@ Widget tests never use `pumpAndSettle` — the home orb breathes and carets blin
 `tool/store_screenshots_test.dart` is a headless harness that seeds a realistic database, boots the real app and captures every screen at 4K. It is deliberately outside `test/`, so it never runs in the normal suite.
 
 ```bash
-flutter test tool/store_screenshots_test.dart
+# one process per group; the add flow needs its own
+flutter test tool/store_screenshots_test.dart --name '^0'
 # → build/store_screenshots/*.png at 1767 × 3840
 ```
 
@@ -146,6 +147,6 @@ Signing reads `android/key.properties`, which is gitignored along with the keyst
 
 <div align="center">
 
-**SPEC™** · Remember the things you shouldn't have to.
+**Cotter™** · Remember the things you shouldn't have to.
 
 </div>

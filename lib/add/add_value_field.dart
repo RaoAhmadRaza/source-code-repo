@@ -185,7 +185,7 @@ class _AddValueFieldState extends State<AddValueField>
       smartQuotesType: SmartQuotesType.disabled,
       keyboardType: keyboardFor(widget.kind),
       textCapitalization: capitalizationFor(widget.kind),
-      keyboardAppearance: Brightness.dark,
+      keyboardAppearance: Brightness.light,
       textInputAction: TextInputAction.done,
       maxLines: 1,
     );
@@ -295,7 +295,7 @@ class _AddMonoInputState extends State<AddMonoInput> {
             autocorrect: false,
             enableSuggestions: false,
             textCapitalization: widget.textCapitalization,
-            keyboardAppearance: Brightness.dark,
+            keyboardAppearance: Brightness.light,
             textInputAction: widget.textInputAction,
             maxLines: 1,
             onSubmitted: widget.onSubmitted,

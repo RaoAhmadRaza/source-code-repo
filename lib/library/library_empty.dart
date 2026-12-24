@@ -42,7 +42,7 @@ class LibraryNoMatchBody extends StatelessWidget {
         const SizedBox(height: _bodyToButton),
         Squeeze(
           onTap: onPhotograph,
-          child: const SearchLimeButton(label: 'PHOTOGRAPH IT'),
+          child: const SearchAccentButton(label: 'PHOTOGRAPH IT'),
         ),
       ],
     );

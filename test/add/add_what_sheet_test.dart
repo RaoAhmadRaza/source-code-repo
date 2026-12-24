@@ -264,7 +264,7 @@ void main() {
       expect(after, before);
     });
 
-    testWidgets('the selected tile is a lime outline with a white label', (
+    testWidgets('the selected tile is a cobalt outline with an ink label', (
       tester,
     ) async {
       await _pumpSheet(tester);

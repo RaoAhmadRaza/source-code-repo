@@ -155,7 +155,7 @@ void main() {
     final summary = await service.restore(zip);
 
     // Assert
-    expect(p.basename(zip.path), 'spec-backup-2026-09-14.zip');
+    expect(p.basename(zip.path), 'cotter-backup-2026-09-14.zip');
     expect((summary.zones, summary.objects, summary.photos), (2, 1, 2));
     final zones = await (db.select(
       db.zones,

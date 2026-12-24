@@ -10,40 +10,43 @@ import 'package:spec/theme/spec_tokens.dart';
 /// into the shared tokens. Alpha channels are the CSS `rgba()` fractions
 /// rounded to the nearest byte.
 abstract final class ObjectColors {
-  /// The back and ••• circles: `rgba(255,255,255,0.07)` on a `0.14` border.
-  static const circleFill = Color(0x12FFFFFF);
-  static const circleBorder = Color(0x24FFFFFF);
+  /// The back and ••• circles.
+  static const circleFill = Color(0xA6FFFFFF);
+  static const circleBorder = Color(0x240C1A3A);
 
   /// The glass sub-zone chip. Brighter border than the circles.
-  static const chipFill = Color(0x12FFFFFF);
-  static const chipBorder = Color(0x2EFFFFFF);
+  static const chipFill = Color(0xA6FFFFFF);
+  static const chipBorder = Color(0x2E0C1A3A);
 
   /// The spec table's outer rules, and the hairlines between its columns.
-  static const ruleStrong = Color(0x29FFFFFF);
-  static const ruleInner = Color(0x1AFFFFFF);
+  static const ruleStrong = Color(0x290C1A3A);
+  static const ruleInner = Color(0x1A0C1A3A);
 
   /// The rule above each metadata row, a shade fainter again.
-  static const hairline = Color(0x14FFFFFF);
+  static const hairline = Color(0x140C1A3A);
 
-  static const photoBorder = Color(0x1FFFFFFF);
+  static const photoBorder = Color(0x1F0C1A3A);
 
   /// The floating action bar.
-  static const barFill = Color(0x14FFFFFF);
-  static const barBorder = Color(0x29FFFFFF);
-  static const barHighlight = Color(0x38FFFFFF);
-  static const barShadow = Color(0x8C000000);
+  static const barFill = Color(0xD9FFFFFF);
+  static const barBorder = Color(0x290C1A3A);
+  static const barHighlight = Color(0xCCFFFFFF);
+  static const barShadow = Color(0x240C1A3A);
 
   /// The rule under a field while `Edit` is open.
-  static const editRule = Color(0x4DFFFFFF);
+  static const editRule = Color(0x4D0C1A3A);
 
   /// The full-screen photo viewer's ground, a shade under the page.
-  static const viewerGround = Color(0xFF060708);
+  static const viewerGround = Color(0xFF060B1F);
 
   /// The ••• sheet's scrim over the page behind it.
-  static const sheetScrim = Color(0x4D000000);
+  static const sheetScrim = Color(0x4D0C1A3A);
 
-  /// `Delete` — the only non-lime accent in the app, used nowhere else.
-  static const destructive = Color(0xF2FF5A5A);
+  /// The grab handle at the top of that sheet.
+  static const sheetHandle = Color(0x400C1A3A);
+
+  /// `Delete` — the only non-cobalt accent in the app, used nowhere else.
+  static const destructive = Color(0xF2C4182B);
 }
 
 /// Text styles unique to screen 03. Letter spacing is absolute points, so the
@@ -79,7 +82,7 @@ abstract final class ObjectText {
     color: SpecColors.ink62,
   );
 
-  /// 9.5pt / 0.24em, on lime.
+  /// 9.5pt / 0.24em, on cobalt.
   static const zoneChip = TextStyle(
     fontFamily: SpecFonts.mono,
     fontWeight: FontWeight.w500,
@@ -131,7 +134,7 @@ abstract final class ObjectText {
     color: SpecColors.ink,
   );
 
-  /// The label that flashes lime when a replacement is stamped.
+  /// The label that flashes cobalt when a replacement is stamped.
   static const metaLabelAccent = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 10,
@@ -154,7 +157,7 @@ abstract final class ObjectText {
     color: SpecColors.ink72,
   );
 
-  /// 11pt / 0.16em, inside the lime pill.
+  /// 11pt / 0.16em, inside the cobalt pill.
   static const replaced = TextStyle(
     fontFamily: SpecFonts.mono,
     fontWeight: FontWeight.w500,

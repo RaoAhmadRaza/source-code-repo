@@ -1,4 +1,4 @@
-# Static analysis for SPEC.
+# Static analysis for Cotter.
 #
 # The three strict-* language flags are on deliberately and were turned on while
 # the codebase was still small. They are much harder to adopt after code

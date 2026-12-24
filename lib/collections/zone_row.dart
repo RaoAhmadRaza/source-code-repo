@@ -28,7 +28,7 @@ const _ghostThumbOpacity = 0.5;
 const _pressDuration = Duration(milliseconds: 110);
 const _editDuration = Duration(milliseconds: 260);
 const _ghostDuration = Duration(milliseconds: 300);
-const _limeDuration = Duration(milliseconds: 200);
+const _accentDuration = Duration(milliseconds: 200);
 const _countFade = Duration(milliseconds: 160);
 const _specsFade = Duration(milliseconds: 180);
 const _photoFade = Duration(milliseconds: 300);
@@ -36,7 +36,7 @@ const _photoFade = Duration(milliseconds: 300);
 /// One zone: cut-corner thumb, name over a mono spec sample, count on the
 /// right.
 ///
-/// Everything that changes in place — ghost to real, lime moving, edit mode,
+/// Everything that changes in place — ghost to real, cobalt moving, edit mode,
 /// rename, the delete confirmation — animates inside the row. Entering and
 /// leaving the list is the list's job.
 class ZoneRow extends StatefulWidget {
@@ -44,7 +44,7 @@ class ZoneRow extends StatefulWidget {
     super.key,
     required this.index,
     required this.zone,
-    this.isLime = false,
+    this.isAccent = false,
     this.isGhost = false,
     this.isEditing = false,
     this.isRenaming = false,
@@ -61,7 +61,7 @@ class ZoneRow extends StatefulWidget {
   /// Position in the list, which picks the thumb's cut corner.
   final int index;
   final CollectionZone zone;
-  final bool isLime;
+  final bool isAccent;
   final bool isGhost;
   final bool isEditing;
   final bool isRenaming;
@@ -361,13 +361,13 @@ class _ZoneRowState extends State<ZoneRow> {
   }
 
   Widget _buildCount(double realness) {
-    final base = widget.isLime && !widget.isEditing
+    final base = widget.isAccent && !widget.isEditing
         ? SpecColors.accent
         : SpecColors.ink60;
     return TweenAnimationBuilder<Color?>(
       key: const ValueKey('count'),
       tween: ColorTween(end: base),
-      duration: _motion(_limeDuration),
+      duration: _motion(_accentDuration),
       builder: (context, color, _) => AnimatedSwitcher(
         duration: _motion(_countFade),
         child: Text(
@@ -498,9 +498,9 @@ class _ConfirmChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
         decoration: BoxDecoration(
-          color: CollectionsColors.limeFill,
+          color: CollectionsColors.accentFill,
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: CollectionsColors.limeOutline),
+          border: Border.all(color: CollectionsColors.accentOutline),
         ),
         child: const Text('DELETE?', style: CollectionsText.confirm),
       ),

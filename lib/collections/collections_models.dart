@@ -43,7 +43,7 @@ String countLabel(int count, String noun) =>
     '$count ${count == 1 ? noun : '${noun}S'}';
 
 /// Index of the one strictly largest zone, or null on a tie or when every
-/// zone is empty — lime marks the biggest zone, never a selection.
+/// zone is empty — cobalt marks the biggest zone, never a selection.
 int? largestZoneIndex(List<CollectionZone> zones) {
   int? best;
   var most = 0;

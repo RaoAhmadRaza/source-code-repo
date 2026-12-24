@@ -19,7 +19,7 @@ const _underlineHeight = 1.5;
 const _underlineGap = 6.0;
 const _underlineFade = Duration(milliseconds: 200);
 
-/// One line of editable text with SPEC's square lime caret and a 1.5pt
+/// One line of editable text with Cotter's square cobalt caret and a 1.5pt
 /// underline that fades in when the field appears.
 ///
 /// [EditableText]'s own cursor blinks on a fixed 500ms half period and fades
@@ -35,7 +35,7 @@ class SquareCaretField extends StatefulWidget {
     this.placeholder,
     this.placeholderStyle,
     this.maxLength,
-    this.underlineColor = const Color(0x4DFFFFFF),
+    this.underlineColor = const Color(0x4D0C1A3A),
   });
 
   final TextEditingController controller;
@@ -128,7 +128,7 @@ class _SquareCaretFieldState extends State<SquareCaretField> {
                 showCursor: false,
                 autocorrect: false,
                 textCapitalization: TextCapitalization.words,
-                keyboardAppearance: Brightness.dark,
+                keyboardAppearance: Brightness.light,
                 textInputAction: TextInputAction.done,
                 inputFormatters: [
                   if (widget.maxLength case final int max)

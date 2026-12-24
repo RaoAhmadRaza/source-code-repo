@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:spec/search/search_tokens.dart';
 
-/// The tapped chip's border flashes lime before the new results arrive.
+/// The tapped chip's border flashes cobalt before the new results arrive.
 const _flashDuration = Duration(milliseconds: 160);
 
 const _chipPadding = EdgeInsets.symmetric(horizontal: 12, vertical: 7);

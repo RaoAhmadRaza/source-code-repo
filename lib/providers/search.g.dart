@@ -11,7 +11,7 @@ part of 'search.dart';
 /// The queries the user ran, newest first.
 ///
 /// Deliberately not persisted: a search history that outlives the session is
-/// a record of what someone was looking for, and SPEC keeps none.
+/// a record of what someone was looking for, and Cotter keeps none.
 
 @ProviderFor(RecentQueries)
 final recentQueriesProvider = RecentQueriesProvider._();
@@ -19,13 +19,13 @@ final recentQueriesProvider = RecentQueriesProvider._();
 /// The queries the user ran, newest first.
 ///
 /// Deliberately not persisted: a search history that outlives the session is
-/// a record of what someone was looking for, and SPEC keeps none.
+/// a record of what someone was looking for, and Cotter keeps none.
 final class RecentQueriesProvider
     extends $NotifierProvider<RecentQueries, List<String>> {
   /// The queries the user ran, newest first.
   ///
   /// Deliberately not persisted: a search history that outlives the session is
-  /// a record of what someone was looking for, and SPEC keeps none.
+  /// a record of what someone was looking for, and Cotter keeps none.
   RecentQueriesProvider._()
     : super(
         from: null,
@@ -58,7 +58,7 @@ String _$recentQueriesHash() => r'4ad5bd3db71bafe3be15dd93ba9704ad72e5e2c8';
 /// The queries the user ran, newest first.
 ///
 /// Deliberately not persisted: a search history that outlives the session is
-/// a record of what someone was looking for, and SPEC keeps none.
+/// a record of what someone was looking for, and Cotter keeps none.
 
 abstract class _$RecentQueries extends $Notifier<List<String>> {
   List<String> build();
@@ -296,7 +296,7 @@ final class SearchQueryRunnerProvider
   }
 }
 
-String _$searchQueryRunnerHash() => r'6309e09687f0ee527c17b300e421b40180e3c5dd';
+String _$searchQueryRunnerHash() => r'1617ef8b403cab4df50718624da97d6198eb462c';
 
 /// The runner screen 02 hands each keystroke to.
 ///

@@ -11,7 +11,7 @@ import 'package:spec/theme/spec_tokens.dart';
 const _pillBlur = 20.0;
 const _pillSaturation = 1.8;
 
-/// `SPEC` pill on the left, a ••• circle on the right.
+/// `COTTER` pill on the left, a ••• circle on the right.
 class HomeHeaderRow extends StatelessWidget {
   const HomeHeaderRow({super.key, required this.onMenu});
 
@@ -29,7 +29,7 @@ class HomeHeaderRow extends StatelessWidget {
           fill: HomeColors.pillFill,
           borderColor: HomeColors.pillBorder,
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-          child: const Text('SPEC', style: SpecText.pill),
+          child: const Text('COTTER', style: SpecText.pill),
         ),
         GestureDetector(
           onTap: onMenu,
@@ -84,7 +84,7 @@ class HomeWordmark extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('SPEC', style: HomeText.wordmark),
+                Text('COTTER', style: HomeText.wordmark),
                 SizedBox(width: 3),
                 // The trademark hangs from the cap line, not the baseline.
                 Padding(

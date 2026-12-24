@@ -154,7 +154,7 @@ void main() {
     });
 
     for (final name in ['tiny', 'ref', 'tabletLandscape']) {
-      testWidgets('focused SPEC field is never covered by the pinned block '
+      testWidgets('focused DETAIL field is never covered by the pinned block '
           'on $name', (tester) async {
         // Arrange
         final canvas = specCanvases[name]!;
@@ -165,12 +165,12 @@ void main() {
         );
 
         // Act: the reveal runs across two post-frame callbacks, then animates.
-        await tester.tap(_fieldIn(_row('SPEC')));
+        await tester.tap(_fieldIn(_row('DETAIL')));
         await _run(tester, _settle);
 
         // Assert
         expect(
-          tester.getRect(_row('SPEC')).overlaps(_bottomBlock(tester)),
+          tester.getRect(_row('DETAIL')).overlaps(_bottomBlock(tester)),
           isFalse,
           reason: name,
         );
@@ -220,7 +220,7 @@ void main() {
       );
 
       // Assert
-      expect(find.text('SPEC'), findsWidgets);
+      expect(find.text('DETAIL'), findsWidgets);
       expectNoOverflow(tester);
     });
 
@@ -287,15 +287,21 @@ void main() {
 
       expect(_rowRadius(tester, 'NAME').bottomLeft, const Radius.circular(5));
       expect(_rowRadius(tester, 'NAME').bottomRight, const Radius.circular(18));
-      expect(_rowRadius(tester, 'SPEC').bottomRight, const Radius.circular(5));
-      expect(_rowRadius(tester, 'SPEC').bottomLeft, const Radius.circular(18));
+      expect(
+        _rowRadius(tester, 'DETAIL').bottomRight,
+        const Radius.circular(5),
+      );
+      expect(
+        _rowRadius(tester, 'DETAIL').bottomLeft,
+        const Radius.circular(18),
+      );
     });
 
     testWidgets('both values start on the same x', (tester) async {
       await _pumpScreen(tester);
 
       final name = tester.getTopLeft(_fieldIn(_row('NAME'))).dx;
-      final spec = tester.getTopLeft(_fieldIn(_row('SPEC'))).dx;
+      final spec = tester.getTopLeft(_fieldIn(_row('DETAIL'))).dx;
       expect(name, spec);
       // 18 gutter + 1 border + 16 padding + 56 label + 12 gap.
       expect(name, 18 + 1 + 16 + 56 + 12);
@@ -326,7 +332,7 @@ void main() {
       expect(find.text('ADD YOUR\nOWN.'), findsOneWidget);
       expect(
         find.text(
-          'Photograph it and give it a name. SPEC keeps both on this phone.',
+          'Photograph it and give it a name. Cotter keeps both on this phone.',
         ),
         findsOneWidget,
       );
@@ -419,7 +425,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('return on NAME moves to SPEC; return on SPEC submits', (
+    testWidgets('return on NAME moves to DETAIL; return on DETAIL submits', (
       tester,
     ) async {
       ManualDraft? draft;
@@ -429,11 +435,11 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.next);
       await tester.pump();
       expect(
-        tester.widget<TextField>(_fieldIn(_row('SPEC'))).focusNode!.hasFocus,
+        tester.widget<TextField>(_fieldIn(_row('DETAIL'))).focusNode!.hasFocus,
         isTrue,
       );
 
-      await tester.enterText(_fieldIn(_row('SPEC')), '3 cup · 60 mm');
+      await tester.enterText(_fieldIn(_row('DETAIL')), '3 cup · 60 mm');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
       expect(draft?.spec, '3 cup · 60 mm');
@@ -441,14 +447,16 @@ void main() {
   });
 
   group('focus and caret', () {
-    testWidgets('focus lands on SPEC when NAME arrived filled', (tester) async {
+    testWidgets('focus lands on DETAIL when NAME arrived filled', (
+      tester,
+    ) async {
       await _pumpScreen(tester, settle: false);
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byKey(_caret), findsNothing);
 
       await tester.pump(const Duration(milliseconds: 40));
       expect(
-        tester.widget<TextField>(_fieldIn(_row('SPEC'))).focusNode!.hasFocus,
+        tester.widget<TextField>(_fieldIn(_row('DETAIL'))).focusNode!.hasFocus,
         isTrue,
       );
     });
@@ -482,7 +490,7 @@ void main() {
       for (final target in [
         _row('NAME'),
         find.byType(LibrarySearchPill),
-        _row('SPEC'),
+        _row('DETAIL'),
       ]) {
         await tester.tap(target);
         await tester.pump();
@@ -527,17 +535,17 @@ void main() {
         expect(row.bottom, lessThanOrEqualTo(button.top), reason: label);
       }
 
-      // Arrives with SPEC focused; the reveal runs once it has settled.
+      // Arrives with DETAIL focused; the reveal runs once it has settled.
       await _run(tester, const Duration(milliseconds: 400));
-      await expectClear('SPEC');
+      await expectClear('DETAIL');
 
       await tester.showKeyboard(_fieldIn(_row('NAME')));
       await _run(tester, const Duration(milliseconds: 400));
       await expectClear('NAME');
 
-      await tester.showKeyboard(_fieldIn(_row('SPEC')));
+      await tester.showKeyboard(_fieldIn(_row('DETAIL')));
       await _run(tester, const Duration(milliseconds: 400));
-      await expectClear('SPEC');
+      await expectClear('DETAIL');
     });
   });
 

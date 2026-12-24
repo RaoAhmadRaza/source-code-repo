@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:spec/data/photo_thumbnail.dart';
@@ -136,70 +137,76 @@ class _PhotoViewerState extends State<_PhotoViewer> {
     final size = MediaQuery.sizeOf(context);
     final full = Offset.zero & size;
 
-    return GestureDetector(
-      onTap: () => Navigator.of(context).pop(),
-      onVerticalDragStart: _isZoomed ? null : _onDragStart,
-      onVerticalDragUpdate: _isZoomed
-          ? null
-          : (details) => _onDragUpdate(details, size.height),
-      onVerticalDragEnd: _isZoomed ? null : _onDragEnd,
-      child: AnimatedBuilder(
-        animation: _t,
-        builder: (context, _) {
-          final t = _t.value;
-          final rect = Rect.lerp(widget.route.origin, full, t)!;
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: ColoredBox(
-                  color: ObjectColors.viewerGround.withValues(alpha: t),
+    // The one dark ground in the app, so the clock and battery turn light.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: GestureDetector(
+        onTap: () => Navigator.of(context).pop(),
+        onVerticalDragStart: _isZoomed ? null : _onDragStart,
+        onVerticalDragUpdate: _isZoomed
+            ? null
+            : (details) => _onDragUpdate(details, size.height),
+        onVerticalDragEnd: _isZoomed ? null : _onDragEnd,
+        child: AnimatedBuilder(
+          animation: _t,
+          builder: (context, _) {
+            final t = _t.value;
+            final rect = Rect.lerp(widget.route.origin, full, t)!;
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: ObjectColors.viewerGround.withValues(alpha: t),
+                  ),
                 ),
-              ),
-              Positioned.fromRect(
-                rect: rect,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.lerp(
-                    widget.route.originRadius,
-                    BorderRadius.zero,
-                    t,
-                  )!,
-                  child: InteractiveViewer(
-                    transformationController: _zoom,
-                    maxScale: _maxZoom,
-                    // Zooming needs every pixel, so the viewer decodes the
-                    // original. The thumbnail it grew from holds the frame
-                    // until that decode lands, so it never opens blank.
-                    //
-                    // Contained, not covered: the tile crops to fill, and the
-                    // viewer is where a label cut off at its edge is read.
-                    child: Image(
-                      image: fullResolution(widget.route.photo),
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                      frameBuilder: (context, child, frame, isSync) =>
-                          frame == null && !isSync
-                          ? Image(
-                              image: widget.route.photo,
-                              fit: BoxFit.contain,
-                              excludeFromSemantics: true,
-                            )
-                          : child,
+                Positioned.fromRect(
+                  rect: rect,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.lerp(
+                      widget.route.originRadius,
+                      BorderRadius.zero,
+                      t,
+                    )!,
+                    child: InteractiveViewer(
+                      transformationController: _zoom,
+                      maxScale: _maxZoom,
+                      // Zooming needs every pixel, so the viewer decodes the
+                      // original. The thumbnail it grew from holds the frame
+                      // until that decode lands, so it never opens blank.
+                      //
+                      // Contained, not covered: the tile crops to fill, and the
+                      // viewer is where a label cut off at its edge is read.
+                      child: Image(
+                        image: fullResolution(widget.route.photo),
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                        frameBuilder: (context, child, frame, isSync) =>
+                            frame == null && !isSync
+                            ? Image(
+                                image: widget.route.photo,
+                                fit: BoxFit.contain,
+                                excludeFromSemantics: true,
+                              )
+                            : child,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              // The chrome is the last thing in and the first thing out.
-              Positioned(
-                left: ObjectMetrics.page.left,
-                top: ObjectMetrics.page.top,
-                child: Opacity(
-                  opacity: t,
-                  child: _CloseButton(onTap: () => Navigator.of(context).pop()),
+                // The chrome is the last thing in and the first thing out.
+                Positioned(
+                  left: ObjectMetrics.page.left,
+                  top: ObjectMetrics.page.top,
+                  child: Opacity(
+                    opacity: t,
+                    child: _CloseButton(
+                      onTap: () => Navigator.of(context).pop(),
+                    ),
+                  ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -217,7 +224,7 @@ class _CloseButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: const SizedBox.square(
         dimension: ObjectMetrics.minHitBox,
-        child: Center(child: BackChevron(color: SpecColors.ink75)),
+        child: Center(child: BackChevron(color: SpecColors.onPhoto85)),
       ),
     );
   }

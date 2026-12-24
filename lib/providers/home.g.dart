@@ -53,7 +53,7 @@ final class HomeObjectsProvider
   }
 }
 
-String _$homeObjectsHash() => r'aa7c2be0146e4be35d722db667abfe003abb1027';
+String _$homeObjectsHash() => r'0cbe4427af629a320c6e46de28a5641ffe657649';
 
 /// The zone rail: the same zones, counts and names as Search's
 /// `BROWSE BY ZONE`, so the two can never disagree.

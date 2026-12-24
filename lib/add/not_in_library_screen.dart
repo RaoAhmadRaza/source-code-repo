@@ -448,9 +448,9 @@ class _NotInLibraryScreenState extends State<NotInLibraryScreen>
             constraints: const BoxConstraints(maxWidth: _bodyMaxWidth),
             child: Text(
               hasQuery
-                  ? 'Photograph it instead. SPEC keeps your own photo and '
-                        'specs on this phone.'
-                  : 'Photograph it and give it a name. SPEC keeps both on '
+                  ? 'Photograph it instead. Cotter keeps your own photo and '
+                        'details on this phone.'
+                  : 'Photograph it and give it a name. Cotter keeps both on '
                         'this phone.',
               style: ManualText.body,
             ),
@@ -547,7 +547,7 @@ class _NotInLibraryScreenState extends State<NotInLibraryScreen>
           14,
           ManualFieldRow(
             key: _specRowKey,
-            label: 'SPEC',
+            label: 'DETAIL',
             placeholder: "Anything you'd forget",
             controller: _spec,
             focusNode: _specFocus,

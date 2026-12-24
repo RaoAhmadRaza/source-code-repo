@@ -8,7 +8,7 @@ import 'package:spec/theme/spec_tokens.dart';
 import 'package:spec/widgets/tap_target.dart';
 
 /// The CSS numbers screen 01's pill was authored against, kept identical so
-/// the two tab roots' `SPEC` pills are the same glass.
+/// the two tab roots' `COTTER` pills are the same glass.
 const _pillBlur = 20.0;
 const _pillSaturation = 1.8;
 
@@ -16,7 +16,7 @@ const _pillPadding = EdgeInsets.symmetric(horizontal: 15, vertical: 8);
 const _editFade = Duration(milliseconds: 180);
 const _titleGap = 12.0;
 
-/// `SPEC` on the left; `EDIT`, or `DONE` while editing, on the right.
+/// `COTTER` on the left; `EDIT`, or `DONE` while editing, on the right.
 class CollectionsHeaderRow extends StatelessWidget {
   const CollectionsHeaderRow({super.key, required this.isEditing, this.onEdit});
 
@@ -40,7 +40,7 @@ class CollectionsHeaderRow extends StatelessWidget {
           fill: CollectionsColors.specPillFill,
           borderColor: CollectionsColors.specPillBorder,
           padding: _pillPadding,
-          child: const Text('SPEC', style: SpecText.pill),
+          child: const Text('COTTER', style: SpecText.pill),
         ),
         if (onEdit case final VoidCallback onTap)
           TapTarget(
@@ -53,7 +53,7 @@ class CollectionsHeaderRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
                   color: isEditing
-                      ? CollectionsColors.limeOutline
+                      ? CollectionsColors.accentOutline
                       : CollectionsColors.editPillBorder,
                 ),
               ),

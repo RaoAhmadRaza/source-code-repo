@@ -10,10 +10,10 @@ const _blinkPeriod = Duration(milliseconds: 1060);
 const _caretWidth = 2.0;
 const _caretHeight = 20.0;
 
-/// A text field whose caret is a square lime bar drawn by the app.
+/// A text field whose caret is a square cobalt bar drawn by the app.
 ///
 /// The platform cursor is rounded on iOS and fades rather than steps, and
-/// neither is SPEC's caret. The field keeps the real text input and hides its
+/// neither is Cotter's caret. The field keeps the real text input and hides its
 /// own cursor; the bar is painted at the end of the text on top of it.
 class SquareCaretField extends StatefulWidget {
   const SquareCaretField({

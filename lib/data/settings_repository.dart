@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Keys are namespaced so they never collide with a plugin's own storage.
 const _onboardingDoneKey = 'spec.onboarding_done';
 
-/// The small handful of launch-time flags SPEC remembers.
+/// The small handful of launch-time flags Cotter remembers.
 ///
 /// Deliberately not a database. There is one boolean here, and platform
 /// preferences are exactly the native feature for that.

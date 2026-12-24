@@ -18,8 +18,8 @@ const _textGap = 6.0;
 
 /// One of the three "how it works" cards.
 ///
-/// The lime variant is the same shell with a tinted fill, a heavier border and
-/// a lime shadow instead of a black one.
+/// The cobalt variant is the same shell with a tinted fill, a heavier border and
+/// a cobalt shadow instead of a black one.
 class StepCard extends StatelessWidget {
   const StepCard({
     super.key,
@@ -28,7 +28,7 @@ class StepCard extends StatelessWidget {
     required this.label,
     required this.title,
     required this.body,
-    this.isLime = false,
+    this.isAccent = false,
   });
 
   final BorderRadius radius;
@@ -36,7 +36,7 @@ class StepCard extends StatelessWidget {
   final String label;
   final String title;
   final String body;
-  final bool isLime;
+  final bool isAccent;
 
   @override
   Widget build(BuildContext context) {
@@ -50,25 +50,27 @@ class StepCard extends StatelessWidget {
         child: Container(
           padding: _cardPadding,
           decoration: BoxDecoration(
-            color: isLime ? SpecColors.limeCardFill : SpecColors.cardFill,
+            color: isAccent ? SpecColors.accentCardFill : SpecColors.cardFill,
             borderRadius: radius,
             border: Border.all(
-              color: isLime ? SpecColors.limeCardBorder : SpecColors.cardBorder,
-              width: isLime ? 1.5 : 1,
+              color: isAccent
+                  ? SpecColors.accentCardBorder
+                  : SpecColors.cardBorder,
+              width: isAccent ? 1.5 : 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: isLime
-                    ? SpecColors.limeCardShadow
+                color: isAccent
+                    ? SpecColors.accentCardShadow
                     : SpecColors.cardShadow,
-                blurRadius: isLime ? 50 : 44,
-                offset: Offset(0, isLime ? 22 : 20),
+                blurRadius: isAccent ? 50 : 44,
+                offset: Offset(0, isAccent ? 22 : 20),
               ),
             ],
           ),
           child: Row(
             children: [
-              _LeadingSquare(isLime: isLime, child: leading),
+              _LeadingSquare(isAccent: isAccent, child: leading),
               const SizedBox(width: _rowGap),
               Expanded(
                 child: Column(
@@ -86,7 +88,7 @@ class StepCard extends StatelessWidget {
                     const SizedBox(height: _textGap),
                     Text(
                       body,
-                      style: isLime
+                      style: isAccent
                           ? SpecText.cardBodyBright
                           : SpecText.cardBody,
                       maxLines: 3,
@@ -104,9 +106,9 @@ class StepCard extends StatelessWidget {
 }
 
 class _LeadingSquare extends StatelessWidget {
-  const _LeadingSquare({required this.isLime, required this.child});
+  const _LeadingSquare({required this.isAccent, required this.child});
 
-  final bool isLime;
+  final bool isAccent;
   final Widget child;
 
   @override
@@ -119,11 +121,11 @@ class _LeadingSquare extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: isLime ? SpecColors.limeLeadingFill : SpecColors.leadingFill,
+        color: isAccent ? SpecColors.accentLeadingFill : SpecColors.leadingFill,
         borderRadius: BorderRadius.circular(_leadingRadius),
         border: Border.all(
-          color: isLime
-              ? SpecColors.limeLeadingBorder
+          color: isAccent
+              ? SpecColors.accentLeadingBorder
               : SpecColors.leadingBorder,
         ),
       ),

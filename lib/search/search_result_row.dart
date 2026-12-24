@@ -54,7 +54,7 @@ double searchRowHeight(BuildContext context) {
   );
 }
 
-/// The lime moves with the best match rather than cutting to it.
+/// The cobalt moves with the best match rather than cutting to it.
 const _bestMatchDuration = Duration(milliseconds: 200);
 
 /// The thumb cuts its bottom-left corner; the other three are 16. Public so
@@ -147,14 +147,18 @@ class _SearchResultRowState extends State<SearchResultRow> {
               ),
             ),
             const SizedBox(width: _specGap),
-            // Flexible so a long spec yields instead of squeezing the name
-            // column to nothing and then overflowing the row.
-            Flexible(
-              child: _Spec(
-                id: result.id,
-                spec: result.spec,
-                isBest: widget.isBest,
-                isMotionReduced: isMotionReduced,
+            // Bounded so a long spec yields instead of squeezing the name
+            // column to nothing and then overflowing the row. The Align sits
+            // outside the Hero, whose flight starts from the text's own box.
+            Expanded(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: _Spec(
+                  id: result.id,
+                  spec: result.spec,
+                  isBest: widget.isBest,
+                  isMotionReduced: isMotionReduced,
+                ),
               ),
             ),
           ],

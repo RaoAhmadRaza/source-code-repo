@@ -53,13 +53,13 @@ void main() {
   testWidgets('letters arrive left to right, not together', (tester) async {
     await _pumpSplash(tester, onDone: () {});
 
-    // 0.286 of the master timeline: S (0.00-0.22) has landed, C (0.21-0.43)
+    // 0.286 of the master timeline: C (0.00-0.22) has landed, R (0.21-0.43)
     // is still on its way in.
     await tester.pump(_master * 0.286);
 
-    expect(_opacityOf(tester, 'S'), 1.0);
-    expect(_opacityOf(tester, 'C'), lessThan(1.0));
-    expect(_opacityOf(tester, 'C'), greaterThan(0.0));
+    expect(_opacityOf(tester, 'C'), 1.0);
+    expect(_opacityOf(tester, 'R'), lessThan(1.0));
+    expect(_opacityOf(tester, 'R'), greaterThan(0.0));
   });
 
   testWidgets('the four ghost specs never pulse in sync', (tester) async {

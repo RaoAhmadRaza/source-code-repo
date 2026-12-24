@@ -34,7 +34,7 @@ const _maxStaggeredRows = 8;
 
 const _hairlineOffset = 8.0;
 const _hairlineDuration = Duration(milliseconds: 160);
-const _hairlineColor = Color(0x1AFFFFFF);
+const _hairlineColor = Color(0x1A0C1A3A);
 
 const _emptyDuration = Duration(milliseconds: 300);
 
@@ -409,7 +409,7 @@ class _CollectionsScreenState extends State<CollectionsScreen>
 
   Widget _buildRow(BuildContext context, int index, CollectionZone zone) {
     final zones = _rows;
-    final lime = _isEmpty ? null : largestZoneIndex(zones);
+    final cobalt = _isEmpty ? null : largestZoneIndex(zones);
     final slot = index.clamp(0, _maxStaggeredRows - 1);
     // Ghosts sit under the empty block, so they start after it.
     final start = (_isEmpty ? 0.34 : 0.26) + slot * 0.05;
@@ -420,7 +420,7 @@ class _CollectionsScreenState extends State<CollectionsScreen>
       ZoneRow(
         index: index,
         zone: zone,
-        isLime: zones.indexWhere((z) => z.id == zone.id) == lime,
+        isAccent: zones.indexWhere((z) => z.id == zone.id) == cobalt,
         isGhost: _isEmpty,
         isEditing: _isEditing,
         isRenaming: _renamingId == zone.id,

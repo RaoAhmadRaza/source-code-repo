@@ -8,7 +8,7 @@ part of 'storage.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Bytes SPEC keeps on this device: the database file and every photo.
+/// Bytes Cotter keeps on this device: the database file and every photo.
 ///
 /// Watches the archive counts so it weighs again whenever an object or a
 /// photo comes or goes, instead of showing the size the page opened with.
@@ -16,7 +16,7 @@ part of 'storage.dart';
 @ProviderFor(storageBytes)
 final storageBytesProvider = StorageBytesProvider._();
 
-/// Bytes SPEC keeps on this device: the database file and every photo.
+/// Bytes Cotter keeps on this device: the database file and every photo.
 ///
 /// Watches the archive counts so it weighs again whenever an object or a
 /// photo comes or goes, instead of showing the size the page opened with.
@@ -24,7 +24,7 @@ final storageBytesProvider = StorageBytesProvider._();
 final class StorageBytesProvider
     extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
     with $FutureModifier<int>, $FutureProvider<int> {
-  /// Bytes SPEC keeps on this device: the database file and every photo.
+  /// Bytes Cotter keeps on this device: the database file and every photo.
   ///
   /// Watches the archive counts so it weighs again whenever an object or a
   /// photo comes or goes, instead of showing the size the page opened with.

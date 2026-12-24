@@ -126,7 +126,7 @@ class _LibraryPickScreenState extends State<LibraryPickScreen>
     duration: _enterDuration,
   );
 
-  /// 0 is white, 1 is lime. The pill arrives unfocused.
+  /// 0 is ink, 1 is cobalt. The pill arrives unfocused.
   late final AnimationController _border = AnimationController(
     vsync: this,
     duration: _borderDuration,

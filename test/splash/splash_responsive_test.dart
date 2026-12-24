@@ -31,7 +31,7 @@ Future<void> _pumpSplash(
 
 /// The box the wordmark actually paints into, after any scale-down.
 Rect _wordmarkRect(WidgetTester tester) => tester.getRect(
-  find.ancestor(of: find.text('S'), matching: find.byType(FittedBox)).first,
+  find.ancestor(of: find.text('C'), matching: find.byType(FittedBox)).first,
 );
 
 void main() {

@@ -1,7 +1,10 @@
-// Renders every SPEC screen, populated, at 4K (3840px tall) into
+// Renders every Cotter screen, populated, at 4K (3840px tall) into
 // build/screenshots/. Lives outside test/ so the normal suite never runs it.
 //
-//   flutter test tool/store_screenshots_test.dart
+//   flutter test tool/store_screenshots_test.dart --name '^0'
+//
+// The add flow (`^14`, `^17`) only opens in a process of its own, so give each
+// `--name` its own run rather than running the file whole.
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -20,10 +23,12 @@ import 'package:spec/data/db/spec_database.dart';
 import 'package:spec/data/models/spec_models.dart';
 import 'package:spec/data/photo_store.dart';
 import 'package:spec/main.dart';
+import 'package:spec/providers/app_info.dart';
 import 'package:spec/providers/database.dart';
 import 'package:spec/providers/onboarding.dart';
 import 'package:spec/providers/photos.dart';
 import 'package:spec/providers/reminders.dart';
+import 'package:spec/providers/storage.dart';
 import 'package:spec/services/reminder_notifications.dart';
 
 /// The design canvas (iPhone 17 Pro), scaled so the long edge is 3840px.
@@ -175,7 +180,7 @@ final _seeds = <_Seed>[
     zone: 'Car',
     daysAgo: 9,
     subtitle: 'Tyre',
-    photo: 'tyre.png',
+    photo: 'tyre.jpg',
     from: 'Michelin',
     replacedOn: '2024-10-02',
     remindMonths: 24,
@@ -193,7 +198,7 @@ final _seeds = <_Seed>[
     zone: 'Devices',
     daysAgo: 7,
     subtitle: 'SanDisk Extreme SDXC',
-    photo: 'sd card.png',
+    photo: 'sd card.jpg',
     from: 'SanDisk',
     attributes: [
       SpecAttribute(label: 'CLASS', value: 'U3 V30'),
@@ -209,7 +214,7 @@ final _seeds = <_Seed>[
     zone: 'Kitchen',
     daysAgo: 5,
     subtitle: 'Samsung fridge filter',
-    photo: 'filter refg.png',
+    photo: 'filter refg.jpg',
     from: 'Samsung',
     replacedOn: '2026-03-01',
     remindMonths: 6,
@@ -228,7 +233,7 @@ final _seeds = <_Seed>[
     zone: 'Clothing',
     daysAgo: 2,
     subtitle: 'Sneakers',
-    photo: 'sneakers.png',
+    photo: 'sneakers.jpg',
     from: 'Nike',
     attributes: [
       SpecAttribute(label: 'UK', value: '9'),
@@ -243,7 +248,7 @@ final _seeds = <_Seed>[
     zone: 'Home',
     daysAgo: 1,
     subtitle: 'Bulb',
-    photo: 'bulb.png',
+    photo: 'bulb.jpg',
     from: 'Philips',
     replacedOn: '2026-01-10',
     remindMonths: 6,
@@ -261,7 +266,7 @@ final _seeds = <_Seed>[
     zone: 'Office',
     daysAgo: 0,
     subtitle: 'Ink cartridge',
-    photo: 'ink cartridge.png',
+    photo: 'ink cartridge.jpg',
     from: 'HP',
     replacedOn: '2026-07-02',
     remindMonths: 3,
@@ -301,6 +306,9 @@ Future<GoRouter> _boot(
       specDatabaseProvider.overrideWith((ref) async => database),
       photoStoreProvider.overrideWith((ref) async => store),
       reminderSchedulerProvider.overrideWithValue(_NoReminders()),
+      // Both ask the platform, and there is none here.
+      appVersionProvider.overrideWith((ref) async => 'Cotter 1.1.0 (5)'),
+      storageBytesProvider.overrideWith((ref) async => 2202009),
       if (isOnboarded) onboardingCompletedProvider.overrideWith(_Onboarded.new),
     ],
   );
@@ -344,8 +352,32 @@ Future<void> _settle(WidgetTester tester, {int rounds = 5}) async {
   }
 }
 
+/// Tests paint every shadow as a hard slab. A store shot needs the real ones,
+/// so they are switched on for the capture alone.
+Future<void> _withShadows(
+  WidgetTester tester,
+  Future<void> Function() capture,
+) async {
+  void repaint(RenderObject object) {
+    object.markNeedsPaint();
+    object.visitChildren(repaint);
+  }
+
+  debugDisableShadows = false;
+  tester.binding.renderViews.forEach(repaint);
+  await tester.pump();
+  await capture();
+  debugDisableShadows = true;
+  tester.binding.renderViews.forEach(repaint);
+  await tester.pump();
+}
+
 Future<void> _shoot(WidgetTester tester, String name) async {
   await _settle(tester, rounds: 3);
+  await _withShadows(tester, () => _capture(tester, name));
+}
+
+Future<void> _capture(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final ui.Image image = await captureImage(tester.binding.rootElement!);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -391,14 +423,8 @@ void main() {
 
   testWidgets('00 splash', (tester) async {
     await _boot(tester, isOnboarded: false, shouldSettle: false);
-    await tester.pump(const Duration(milliseconds: 1500));
-    await tester.runAsync(() async {
-      final ui.Image image = await captureImage(tester.binding.rootElement!);
-      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File('$_out/00_splash.png').create(recursive: true);
-      await File('$_out/00_splash.png')
-          .writeAsBytes(bytes!.buffer.asUint8List());
-    });
+    await tester.pump(const Duration(milliseconds: 2400));
+    await _withShadows(tester, () => _capture(tester, '00_splash'));
     await _settle(tester, rounds: 8);
   });
 

@@ -12,7 +12,7 @@ enum BoundedReadFailure {
   /// More than the cap came out, or would have.
   tooLarge,
 
-  /// The entry uses a compression SPEC never writes and will not decode.
+  /// The entry uses a compression Cotter never writes and will not decode.
   unsupported,
 
   /// The compressed data ended early or is not valid deflate.

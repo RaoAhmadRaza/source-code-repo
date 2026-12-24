@@ -317,7 +317,7 @@ void main() {
       );
 
       // Assert
-      expect(find.byType(SearchLimeButton), findsOneWidget);
+      expect(find.byType(SearchAccentButton), findsOneWidget);
       expectNoOverflow(tester);
     });
   });
@@ -369,15 +369,15 @@ void main() {
       expect(find.text('0.013S'), findsOneWidget);
     });
 
-    testWidgets('only the best match wears the lime spec', (tester) async {
+    testWidgets('only the best match wears the cobalt spec', (tester) async {
       final runner = _FakeRunner([..._designResults]);
       await _pump(tester, _screen(runner));
       await _type(tester, 'bulb');
 
-      final limeSpecs = tester
+      final accentSpecs = tester
           .widgetList<Text>(find.textContaining(RegExp(r'^(B22|E27|H7)$')))
           .where((text) => text.style?.color == SpecColors.accent);
-      expect(limeSpecs, hasLength(1));
+      expect(accentSpecs, hasLength(1));
       expect(
         tester.widgetList<Text>(find.text('B22')).single.style?.color,
         SpecColors.accent,
@@ -591,7 +591,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.byType(SearchLimeButton), findsOneWidget);
+      expect(find.byType(SearchAccentButton), findsOneWidget);
       expect(find.text('ADD IT INSTEAD'), findsOneWidget);
       expect(find.textContaining('spelling'), findsNothing);
       expect(find.textContaining('try a different'), findsNothing);
@@ -616,7 +616,7 @@ void main() {
       await _pump(tester, _screen(runner, onAdd: (query) => added = query));
       await _type(tester, 'moka pot');
 
-      await tester.tap(find.byType(SearchLimeButton));
+      await tester.tap(find.byType(SearchAccentButton));
       expect(added, 'moka pot');
     });
 
@@ -675,7 +675,7 @@ void main() {
       expect(tags, contains(kSearchPillTag));
     });
 
-    testWidgets('the caret is a square lime bar, not the iOS default', (
+    testWidgets('the caret is a square cobalt bar, not the iOS default', (
       tester,
     ) async {
       final runner = _FakeRunner(const []);
@@ -688,7 +688,7 @@ void main() {
       expect(field.cursorRadius, Radius.zero);
     });
 
-    testWidgets('is the shared element, and lands lime', (tester) async {
+    testWidgets('is the shared element, and lands cobalt', (tester) async {
       final runner = _FakeRunner(const []);
       await _pump(tester, _screen(runner));
 
@@ -700,7 +700,7 @@ void main() {
       expect(shell.borderColor, SearchColors.pillBorderFocused);
     });
 
-    testWidgets("Home's copy of the pill is the same element, in white", (
+    testWidgets("Home's copy of the pill is the same element, in ink", (
       tester,
     ) async {
       await _pump(
@@ -718,7 +718,7 @@ void main() {
       );
     });
 
-    testWidgets('flies from Home with its border lerping white to lime', (
+    testWidgets('flies from Home with its border lerping ink to cobalt', (
       tester,
     ) async {
       tester.view
@@ -770,14 +770,32 @@ void main() {
       expect(between, isNotEmpty);
 
       final mid = between.first;
-      // Lime's green channel is the lerp's clearest witness: white sits at
-      // 255 with alpha 0x33, lime at 255 with alpha 0x80, and red falls from
-      // 255 to 215 on the way.
-      expect(mid.r * 255, lessThan(255));
-      expect(mid.r * 255, greaterThan(215));
+      // Blue is the lerp's clearest witness: it climbs from ink's 58 to
+      // cobalt's 255 on the way.
+      expect(mid.b * 255, greaterThan(58));
+      expect(mid.b * 255, lessThan(255));
 
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 16));
+      }
+    });
+
+    testWidgets('every spec sits against the right edge of its row', (
+      tester,
+    ) async {
+      await _pump(tester, _screen(_FakeRunner([..._designResults])));
+      await _type(tester, 'bulb');
+
+      for (final result in _designResults) {
+        final row = find.ancestor(
+          of: find.text(result.name),
+          matching: find.byType(SearchResultRow),
+        );
+        final spec = find.descendant(of: row, matching: find.text(result.spec));
+        expect(
+          tester.getRect(spec).right,
+          moreOrLessEquals(tester.getRect(row).right, epsilon: 1),
+        );
       }
     });
 
@@ -826,7 +844,7 @@ void main() {
       expect(find.text('Home'), findsNothing);
       expect(find.text('Collections'), findsNothing);
       expect(find.text('CANCEL'), findsOneWidget);
-      expect(find.text('SPEC'), findsOneWidget);
+      expect(find.text('COTTER'), findsOneWidget);
     });
 
     testWidgets('under reduce motion the layout is unchanged', (tester) async {

@@ -65,7 +65,7 @@ class InlineValue extends StatelessWidget {
             maxLines: maxLines,
             cursorColor: SpecColors.accent,
             backgroundCursorColor: SpecColors.ink45,
-            selectionColor: SpecColors.ink45,
+            selectionColor: SpecColors.selection,
             cursorWidth: 2,
             scrollPadding: _scrollPadding,
           )

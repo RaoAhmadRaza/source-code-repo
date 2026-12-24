@@ -26,7 +26,7 @@ const _rowSaturation = 1.8;
 const _focusDuration = Duration(milliseconds: 200);
 const _instant = Duration.zero;
 
-/// `NAME` cuts bottom-left and `SPEC` bottom-right, so the pair mirrors.
+/// `NAME` cuts bottom-left and `DETAIL` bottom-right, so the pair mirrors.
 const manualNameRadius = BorderRadius.only(
   topLeft: Radius.circular(18),
   topRight: Radius.circular(18),

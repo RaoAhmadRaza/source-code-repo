@@ -1,4 +1,4 @@
-/// The whole of SPEC's search, as pure functions over text.
+/// The whole of Cotter's search, as pure functions over text.
 ///
 /// Not FTS5. The corpus is tens of rows, and FTS5 cannot produce two of the
 /// three behaviours the design shows: it has no edit distance, so `bubl` never

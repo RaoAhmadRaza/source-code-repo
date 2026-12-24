@@ -292,7 +292,7 @@ class _AddWhatSheetState extends State<AddWhatSheet>
           ),
         ),
       ),
-      // The selected tile's lime is already applied at entrance; it does not
+      // The selected tile's cobalt is already applied at entrance; it does not
       // animate in after the fact.
       child: TypeTile(
         type: type,

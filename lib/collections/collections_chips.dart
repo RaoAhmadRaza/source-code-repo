@@ -216,9 +216,9 @@ class _CollectionsChipsState extends State<CollectionsChips> {
                       color: SpecColors.accent,
                     ),
                     fill: _isFlashing
-                        ? CollectionsColors.limeFlash
-                        : CollectionsColors.limeFill,
-                    border: CollectionsColors.limeOutline,
+                        ? CollectionsColors.accentFlash
+                        : CollectionsColors.accentFill,
+                    border: CollectionsColors.accentOutline,
                     flash: _isMotionReduced ? Duration.zero : _flashDuration,
                     onTap: _export,
                   ),

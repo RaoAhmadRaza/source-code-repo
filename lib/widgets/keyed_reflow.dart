@@ -41,7 +41,7 @@ typedef ReflowCellBuilder<T> = Widget Function(
 /// A grid of fixed-height cells positioned rather than laid out.
 ///
 /// A `Column` or `GridView` rebuilt from a new list cuts every cell to its new
-/// place. SPEC's lists do the opposite: a cell that survives a re-query or a
+/// place. Cotter's lists do the opposite: a cell that survives a re-query or a
 /// filter visibly travels, which needs each cell to hold a position it can
 /// animate. One column is a list.
 class KeyedReflow<T> extends StatefulWidget {

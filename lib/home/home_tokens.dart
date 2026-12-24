@@ -8,67 +8,71 @@ import 'package:spec/theme/spec_tokens.dart';
 /// radius, gradient and inner highlight all change — so they live here rather
 /// than being forced into the shared tokens.
 abstract final class HomeColors {
-  /// The `SPEC` pill and the ••• circle.
-  static const pillFill = Color(0x12FFFFFF);
-  static const pillBorder = Color(0x29FFFFFF);
-  static const dotsFill = Color(0x14FFFFFF);
-  static const dotsBorder = Color(0x24FFFFFF);
+  /// The `COTTER` pill and the ••• circle.
+  static const pillFill = Color(0xA6FFFFFF);
+  static const pillBorder = Color(0x290C1A3A);
+  static const dotsFill = Color(0xB3FFFFFF);
+  static const dotsBorder = Color(0x240C1A3A);
 
   /// The search pill: a vertical gradient rather than a flat fill.
-  static const searchBorder = Color(0x33FFFFFF);
-  static const searchTop = Color(0x29FFFFFF);
-  static const searchBottom = Color(0x12FFFFFF);
-  static const searchHighlight = Color(0x4DFFFFFF);
-  static const searchUnderline = Color(0x1AFFFFFF);
-  static const searchShadow = Color(0x73000000);
+  static const searchBorder = Color(0x330C1A3A);
+  static const searchTop = Color(0xF2FFFFFF);
+  static const searchBottom = Color(0xA6FFFFFF);
+  static const searchHighlight = Color(0xCCFFFFFF);
+  static const searchUnderline = Color(0x1A0C1A3A);
+  static const searchShadow = Color(0x1E0C1A3A);
 
   /// Category chips and the `+` circle beside them.
-  static const chipFill = Color(0x0FFFFFFF);
-  static const chipBorder = Color(0x24FFFFFF);
+  static const chipFill = Color(0x99FFFFFF);
+  static const chipBorder = Color(0x240C1A3A);
 
   /// The mono rule under the side column.
-  static const sideRule = Color(0x47FFFFFF);
+  static const sideRule = Color(0x470C1A3A);
 
-  /// Object tiles.
-  static const cardBorder = Color(0x1AFFFFFF);
+  /// Object tiles. They stay dark on the light page: the navy ground is what
+  /// keeps a light spec readable over any photograph.
+  static const cardTile = Color(0xFF0F1D4F);
+  static const cardBorder = Color(0x1A0C1A3A);
   static const zoneChipFill = Color(0x1AFFFFFF);
   static const zoneChipBorder = Color(0x33FFFFFF);
   static const cardDotsFill = Color(0x1FFFFFFF);
   static const arrowBorder = Color(0x47FFFFFF);
 
-  /// The add card's lime `+` disc.
-  static const addDiscFill = Color(0x1AFFFFFF);
-  static const addDiscBorder = Color(0x33FFFFFF);
+  /// The add card is paper, not a photograph, so it stays light.
+  static const addCardFill = Color(0xCCFFFFFF);
+
+  /// The add card's cobalt `+` disc.
+  static const addDiscFill = Color(0x141D3BFF);
+  static const addDiscBorder = Color(0x661D3BFF);
 
   /// Diagonal scrim over a card's photo, dark corner first.
-  static const scrimNear = Color(0xF208090A);
-  static const scrimNearSoft = Color(0xF008090A);
-  static const scrimMid = Color(0x9908090A);
-  static const scrimMidSoft = Color(0x8C08090A);
-  static const scrimFar = Color(0x1A08090A);
-  static const scrimFarSoft = Color(0x3308090A);
+  static const scrimNear = Color(0xF20A1238);
+  static const scrimNearSoft = Color(0xF00A1238);
+  static const scrimMid = Color(0x990A1238);
+  static const scrimMidSoft = Color(0x8C0A1238);
+  static const scrimFar = Color(0x1A0A1238);
 
   /// The floating tab bar and the orb raised out of it.
-  static const barFill = Color(0x14FFFFFF);
-  static const barBorder = Color(0x29FFFFFF);
-  static const barHighlight = Color(0x38FFFFFF);
-  static const barShadow = Color(0x8C000000);
+  static const barFill = Color(0xD9FFFFFF);
+  static const barBorder = Color(0x290C1A3A);
+  static const barHighlight = Color(0xCCFFFFFF);
+  static const barShadow = Color(0x240C1A3A);
   static const orbBorder = Color(0x47FFFFFF);
-  static const orbInner = Color(0x6BFFFFFF);
-  static const orbMid = Color(0x24FFFFFF);
-  static const orbOuter = Color(0x14FFFFFF);
-  static const orbHighlight = Color(0x73FFFFFF);
-  static const orbShadow = Color(0x99000000);
+  static const orbInner = Color(0xFF5B74FF);
+  static const orbMid = Color(0xFF2E4BFF);
+  static const orbOuter = Color(0xFF1D3BFF);
+  static const orbHighlight = Color(0xCCFFFFFF);
+  static const orbShadow = Color(0x591D3BFF);
 
   /// The hairline that fades in once the content has scrolled.
-  static const scrollHairline = Color(0x1AFFFFFF);
+  static const scrollHairline = Color(0x1A0C1A3A);
 
   /// Rules under the two mono side notes, and beside the numbered steps.
-  static const noteRule = Color(0x33FFFFFF);
+  static const noteRule = Color(0x330C1A3A);
 
-  /// The outlined lime call to action.
-  static const firstItemGlow = Color(0x24D7FF3E);
-  static const firstItemFill = Color(0x05D7FF3E);
+  /// The outlined cobalt call to action.
+  static const firstItemGlow = Color(0x241D3BFF);
+  static const firstItemFill = Color(0x051D3BFF);
 }
 
 /// Text styles unique to screen 01. Letter spacing is absolute points, so the
@@ -159,7 +163,7 @@ abstract final class HomeText {
     fontFamily: SpecFonts.mono,
     fontSize: 9.5,
     letterSpacing: 2.09,
-    color: SpecColors.ink,
+    color: SpecColors.onPhoto,
   );
 
   /// 32pt / 600 / -0.04em, the hero spec.
@@ -169,7 +173,7 @@ abstract final class HomeText {
     fontSize: 32,
     height: 0.9,
     letterSpacing: -1.28,
-    color: SpecColors.ink,
+    color: SpecColors.onPhoto,
   );
 
   /// 27pt when the spec needs two lines.
@@ -179,7 +183,7 @@ abstract final class HomeText {
     fontSize: 27,
     height: 0.95,
     letterSpacing: -1.08,
-    color: SpecColors.ink,
+    color: SpecColors.onPhoto,
   );
 
   /// 9.5pt / 0.20em, the attribute lines under the spec.
@@ -188,14 +192,14 @@ abstract final class HomeText {
     fontSize: 9.5,
     height: 1.6,
     letterSpacing: 1.90,
-    color: SpecColors.ink78,
+    color: SpecColors.onPhoto85,
   );
 
   /// 12pt, the object's name.
   static const cardName = TextStyle(
     fontFamily: SpecFonts.display,
     fontSize: 12,
-    color: SpecColors.ink85,
+    color: SpecColors.onPhoto,
   );
 
   /// 19pt / 600 / -0.03em.
@@ -244,7 +248,7 @@ abstract final class HomeText {
   static const plusOrb = TextStyle(
     fontFamily: SpecFonts.display,
     fontSize: 30,
-    color: SpecColors.ink,
+    color: SpecColors.onAccent,
   );
 
   /// 9pt / 0.20em, the mono notes flanking the collage.
@@ -272,7 +276,7 @@ abstract final class HomeText {
     color: SpecColors.ink68,
   );
 
-  /// 11pt / 0.20em, the label inside the lime pill.
+  /// 11pt / 0.20em, the label inside the cobalt pill.
   static const firstItem = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 10.5,

@@ -72,7 +72,7 @@ void main() {
       expect(backup.objects.single.notes, isNull);
     });
 
-    test('rejects anything that is not a SPEC backup', () {
+    test('rejects anything that is not a Cotter backup', () {
       expect(() => decodeBackup([]), _rejects());
       expect(() => decodeBackup({..._backup(), 'format': 'other'}), _rejects());
       expect(() => decodeBackup(_backup(version: '2')), _rejects());
@@ -85,7 +85,7 @@ void main() {
           isA<BackupFormatException>().having(
             (e) => e.reason,
             'reason',
-            'This backup is from a newer version of SPEC.',
+            'This backup is from a newer version of Cotter.',
           ),
         ),
       );

@@ -17,7 +17,7 @@ const _recentLimit = 6;
 /// The queries the user ran, newest first.
 ///
 /// Deliberately not persisted: a search history that outlives the session is
-/// a record of what someone was looking for, and SPEC keeps none.
+/// a record of what someone was looking for, and Cotter keeps none.
 @Riverpod(keepAlive: true)
 class RecentQueries extends _$RecentQueries {
   @override

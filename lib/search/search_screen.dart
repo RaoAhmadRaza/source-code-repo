@@ -115,7 +115,7 @@ class _SearchScreenState extends State<SearchScreen>
   final FocusNode _focus = FocusNode();
   final ScrollController _scroll = ScrollController();
 
-  /// 1 is lime. The pill lands focused, so it starts there.
+  /// 1 is cobalt. The pill lands focused, so it starts there.
   late final AnimationController _border = AnimationController(
     vsync: this,
     duration: _borderDuration,
@@ -369,7 +369,7 @@ class _SearchScreenState extends State<SearchScreen>
               focusNode: _focus,
               onChanged: _onChanged,
               style: SearchText.query,
-              // A square lime bar, not the rounded iOS default.
+              // A square cobalt bar, not the rounded iOS default.
               cursorColor: SpecColors.accent,
               cursorWidth: 2,
               cursorHeight: 20,

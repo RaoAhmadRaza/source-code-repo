@@ -53,7 +53,7 @@ enum ChipCut {
 /// One of the spec chips drifting over the welcome screen.
 ///
 /// Three looks share this widget: frosted glass, a fainter and smaller glass,
-/// and a solid lime fill that carries no blur or border.
+/// and a solid cobalt fill that carries no blur or border.
 class SpecChip extends StatelessWidget {
   const SpecChip.glass(this.text, {super.key, required this.cut})
     : _variant = _ChipVariant.glass;
@@ -62,8 +62,8 @@ class SpecChip extends StatelessWidget {
     : cut = ChipCut.none,
       _variant = _ChipVariant.faint;
 
-  const SpecChip.lime(this.text, {super.key, required this.cut})
-    : _variant = _ChipVariant.lime;
+  const SpecChip.cobalt(this.text, {super.key, required this.cut})
+    : _variant = _ChipVariant.cobalt;
 
   final String text;
   final ChipCut cut;
@@ -101,7 +101,7 @@ class SpecChip extends StatelessWidget {
 enum _ChipVariant {
   glass,
   faint,
-  lime;
+  cobalt;
 
   EdgeInsets get padding => switch (this) {
     _ChipVariant.faint => const EdgeInsets.symmetric(
@@ -114,20 +114,20 @@ enum _ChipVariant {
   Color get fill => switch (this) {
     _ChipVariant.glass => SpecColors.glassFill,
     _ChipVariant.faint => SpecColors.glassFaintFill,
-    _ChipVariant.lime => SpecColors.accent,
+    _ChipVariant.cobalt => SpecColors.accent,
   };
 
-  /// The lime chip is solid, so it neither blurs nor frosts.
+  /// The cobalt chip is solid, so it neither blurs nor frosts.
   double? get blurSigma => switch (this) {
     _ChipVariant.glass => 9,
     _ChipVariant.faint => 7,
-    _ChipVariant.lime => null,
+    _ChipVariant.cobalt => null,
   };
 
   Border? get border => switch (this) {
     _ChipVariant.glass => Border.all(color: SpecColors.glassBorder),
     _ChipVariant.faint => Border.all(color: SpecColors.glassFaintBorder),
-    _ChipVariant.lime => null,
+    _ChipVariant.cobalt => null,
   };
 
   List<BoxShadow>? get shadow => switch (this) {
@@ -139,9 +139,9 @@ enum _ChipVariant {
       ),
     ],
     _ChipVariant.faint => null,
-    _ChipVariant.lime => const [
+    _ChipVariant.cobalt => const [
       BoxShadow(
-        color: SpecColors.limeChipShadow,
+        color: SpecColors.accentChipShadow,
         blurRadius: 40,
         offset: Offset(0, 18),
       ),
@@ -151,6 +151,6 @@ enum _ChipVariant {
   TextStyle get textStyle => switch (this) {
     _ChipVariant.glass => SpecText.chip,
     _ChipVariant.faint => SpecText.chipFaint,
-    _ChipVariant.lime => SpecText.chipLime,
+    _ChipVariant.cobalt => SpecText.chipAccent,
   };
 }

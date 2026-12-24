@@ -326,7 +326,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       Positioned(
         left: x(38),
         top: y(296),
-        child: _float(2, const SpecChip.lime('67XL', cut: ChipCut.topRight)),
+        child: _float(2, const SpecChip.cobalt('67XL', cut: ChipCut.topRight)),
       ),
       Positioned(
         right: x(44),
@@ -464,7 +464,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('SPEC', style: SpecText.welcomeWordmark),
+            Text('COTTER', style: SpecText.welcomeWordmark),
             Text('™', style: SpecText.welcomeTrademark),
           ],
         ),

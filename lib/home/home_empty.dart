@@ -94,7 +94,7 @@ class _SideNote extends StatelessWidget {
   }
 }
 
-/// The only action on the screen, so it is outlined in lime and lit.
+/// The only action on the screen, so it is outlined in cobalt and lit.
 class _FirstItemButton extends StatefulWidget {
   const _FirstItemButton({required this.onTap});
 

@@ -1,95 +1,107 @@
 import 'package:flutter/widgets.dart';
 
-/// Design tokens for SPEC, lifted 1:1 from `SPEC Screens.dc.html`.
+/// Design tokens for Cotter: navy ink and one cobalt accent on drafting
+/// paper. Metrics are lifted 1:1 from `SPEC Screens.dc.html`; the colours are
+/// Cotter's own.
 ///
-/// Alpha channels are the CSS `rgba()` fractions rounded to the nearest byte,
-/// e.g. `0.72 * 255 = 184 = 0xB8`.
+/// The number on an ink step is its rank in the design file, not its alpha.
+/// The faint steps are set darker than their names so that every one of them
+/// keeps 4.5:1 on [bg] at the 9.5pt the mono labels use.
+///
+/// Surfaces are translucent white, edges and rules are translucent ink.
 abstract final class SpecColors {
-  static const bg = Color(0xFF0A0B0C);
-  static const ink = Color(0xFFF5F6F7);
-  static const ink90 = Color(0xE6F5F6F7);
-  static const ink85 = Color(0xD9F5F6F7);
-  static const ink75 = Color(0xBFF5F6F7);
-  static const ink72 = Color(0xB8F5F6F7);
-  static const ink80 = Color(0xCCF5F6F7);
-  static const ink78 = Color(0xC7F5F6F7);
-  static const ink70 = Color(0xB3F5F6F7);
-  static const ink68 = Color(0xADF5F6F7);
-  static const ink62 = Color(0x9EF5F6F7);
-  static const ink60 = Color(0x99F5F6F7);
-  static const ink55 = Color(0x8CF5F6F7);
-  static const ink50 = Color(0x80F5F6F7);
-  static const ink45 = Color(0x73F5F6F7);
+  static const bg = Color(0xFFEEF2F8);
+  static const ink = Color(0xFF0C1A3A);
+  static const ink90 = Color(0xE60C1A3A);
+  static const ink85 = Color(0xD90C1A3A);
+  static const ink75 = Color(0xBF0C1A3A);
+  static const ink72 = Color(0xB80C1A3A);
+  static const ink80 = Color(0xCC0C1A3A);
+  static const ink78 = Color(0xC70C1A3A);
+  static const ink70 = Color(0xB50C1A3A);
+  static const ink68 = Color(0xB20C1A3A);
+  static const ink62 = Color(0xB00C1A3A);
+  static const ink60 = Color(0xAD0C1A3A);
+  static const ink55 = Color(0xA80C1A3A);
+  static const ink50 = Color(0xA60C1A3A);
+  static const ink45 = Color(0xA30C1A3A);
 
   /// Base tint of the ghost specs. The pulse animation multiplies this.
-  static const ghost = Color(0x8CF5F6F7);
+  static const ghost = Color(0x8C0C1A3A);
 
-  static const accent = Color(0xFFD7FF3E);
+  static const accent = Color(0xFF1D3BFF);
+
+  /// Behind selected text.
+  static const selection = Color(0x401D3BFF);
 
   /// Text and icons drawn on top of [accent].
-  static const onAccent = Color(0xFF08090A);
+  static const onAccent = Color(0xFFFFFFFF);
 
-  /// `box-shadow: 0 0 18px rgba(215,255,62,0.5)` on the lime rule.
-  static const accentGlow = Color(0x80D7FF3E);
+  /// Text and icons drawn over a photograph, on its navy scrim.
+  static const onPhoto = Color(0xFFF7F9FF);
+  static const onPhoto85 = Color(0xD9F7F9FF);
+
+  /// `box-shadow: 0 0 18px rgba(29,59,255,0.5)` on the cobalt rule.
+  static const accentGlow = Color(0x801D3BFF);
 
   /// Stops of the radial glow behind the wordmark. The mid stop sits above a
   /// straight linear falloff, which keeps the spread soft rather than ringed.
-  static const glowInner = Color(0x2ED7FF3E);
-  static const glowMid = Color(0x17D7FF3E);
-  static const glowOuter = Color(0x00D7FF3E);
+  static const glowInner = Color(0x2E1D3BFF);
+  static const glowMid = Color(0x171D3BFF);
+  static const glowOuter = Color(0x001D3BFF);
 
   /// Unfilled part of the progress hairline.
-  static const track = Color(0x24FFFFFF);
+  static const track = Color(0x240C1A3A);
 
   /// Inner stop of the welcome screen's glow, which is denser and smaller than
   /// the splash's.
-  static const welcomeGlowInner = Color(0x29D7FF3E);
+  static const welcomeGlowInner = Color(0x291D3BFF);
 
   /// Frosted surfaces: the header pill and the floating spec chips.
-  static const pillFill = Color(0x12FFFFFF);
-  static const pillBorder = Color(0x29FFFFFF);
-  static const glassFill = Color(0x14FFFFFF);
-  static const glassBorder = Color(0x2EFFFFFF);
-  static const glassFaintFill = Color(0x0DFFFFFF);
-  static const glassFaintBorder = Color(0x24FFFFFF);
+  static const pillFill = Color(0xA6FFFFFF);
+  static const pillBorder = Color(0x290C1A3A);
+  static const glassFill = Color(0xB3FFFFFF);
+  static const glassBorder = Color(0x2E0C1A3A);
+  static const glassFaintFill = Color(0x8CFFFFFF);
+  static const glassFaintBorder = Color(0x240C1A3A);
 
-  static const chipShadow = Color(0x80000000);
-  static const limeChipShadow = Color(0x47D7FF3E);
-  static const buttonShadow = Color(0x3DD7FF3E);
+  static const chipShadow = Color(0x210C1A3A);
+  static const accentChipShadow = Color(0x471D3BFF);
+  static const buttonShadow = Color(0x3D1D3BFF);
 
   /// Band that sweeps across the primary button.
   static const shinePeak = Color(0x8CFFFFFF);
   static const shinePeakSoft = Color(0x80FFFFFF);
   static const shineEdge = Color(0x00FFFFFF);
 
-  /// Step cards. The lime one is a tinted variant of the same shell.
-  static const cardFill = Color(0x0FFFFFFF);
-  static const cardBorder = Color(0x24FFFFFF);
-  static const cardShadow = Color(0x80000000);
-  static const limeCardFill = Color(0x17D7FF3E);
-  static const limeCardBorder = Color(0x8CD7FF3E);
-  static const limeCardShadow = Color(0x29D7FF3E);
+  /// Step cards. The cobalt one is a tinted variant of the same shell.
+  static const cardFill = Color(0xCCFFFFFF);
+  static const cardBorder = Color(0x240C1A3A);
+  static const cardShadow = Color(0x210C1A3A);
+  static const accentCardFill = Color(0x171D3BFF);
+  static const accentCardBorder = Color(0x8C1D3BFF);
+  static const accentCardShadow = Color(0x291D3BFF);
 
   /// The 64pt square that leads each step card.
-  static const leadingFill = Color(0x0FFFFFFF);
-  static const leadingBorder = Color(0x29FFFFFF);
-  static const limeLeadingFill = Color(0x24D7FF3E);
-  static const limeLeadingBorder = Color(0x66D7FF3E);
+  static const leadingFill = Color(0x99FFFFFF);
+  static const leadingBorder = Color(0x290C1A3A);
+  static const accentLeadingFill = Color(0x241D3BFF);
+  static const accentLeadingBorder = Color(0x661D3BFF);
 
-  /// The capture frame: a flat tile with lime brackets and pulsing rings.
-  static const tile = Color(0xFF121416);
-  static const frameBorder = Color(0x29FFFFFF);
-  static const bracket = Color(0xE6D7FF3E);
-  static const ring = Color(0xB3D7FF3E);
+  /// The capture frame: a flat tile with cobalt brackets and pulsing rings.
+  static const tile = Color(0xFFDCE4F2);
+  static const frameBorder = Color(0x290C1A3A);
+  static const bracket = Color(0xE61D3BFF);
+  static const ring = Color(0xB31D3BFF);
 
   /// Unselected suggestion chips.
-  static const suggestionFill = Color(0x0FFFFFFF);
-  static const suggestionBorder = Color(0x29FFFFFF);
+  static const suggestionFill = Color(0x99FFFFFF);
+  static const suggestionBorder = Color(0x290C1A3A);
 
   /// Page dots that are not the current page.
-  static const dotIdle = Color(0x47FFFFFF);
+  static const dotIdle = Color(0x470C1A3A);
 
-  static const nextButtonShadow = Color(0x38D7FF3E);
+  static const nextButtonShadow = Color(0x381D3BFF);
 }
 
 abstract final class SpecFonts {
@@ -184,7 +196,7 @@ abstract final class SpecText {
     color: SpecColors.ink75,
   );
 
-  static const chipLime = TextStyle(
+  static const chipAccent = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 13,
     letterSpacing: 1.82,
@@ -283,7 +295,7 @@ abstract final class SpecText {
     color: SpecColors.ink70,
   );
 
-  /// The lime card's body sits a touch brighter than the glass cards'.
+  /// The cobalt card's body sits a touch brighter than the glass cards'.
   static const cardBodyBright = TextStyle(
     fontFamily: SpecFonts.display,
     fontWeight: FontWeight.w400,
@@ -292,7 +304,7 @@ abstract final class SpecText {
   );
 
   /// 17pt / 700 / -0.02em, the `B22` standing in for an icon.
-  static const limeLeading = TextStyle(
+  static const accentLeading = TextStyle(
     fontFamily: SpecFonts.display,
     fontWeight: FontWeight.w700,
     fontSize: 17,

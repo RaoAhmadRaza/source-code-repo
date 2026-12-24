@@ -6,24 +6,24 @@ import 'package:spec/theme/spec_tokens.dart';
 
 /// Measured off the Settings design at its 402 × 874 canvas.
 abstract final class SettingsColors {
-  static const cardFill = Color(0x08FFFFFF);
+  static const cardFill = Color(0x80FFFFFF);
   static const cardBorder = SpecColors.glassFaintBorder;
 
   static const discFill = SpecColors.leadingFill;
   static const discBorder = SpecColors.leadingBorder;
 
   /// `EXPORT BACKUP`: the one thing to do.
-  static const accentOutline = SpecColors.limeCardBorder;
-  static const accentFill = Color(0x0AD7FF3E);
+  static const accentOutline = SpecColors.accentCardBorder;
+  static const accentFill = Color(0x0A1D3BFF);
 
   /// `RESTORE FROM BACKUP`: brighter than a card's edge, still quiet.
-  static const plainOutline = Color(0x40FFFFFF);
-  static const plainFill = Color(0x08FFFFFF);
+  static const plainOutline = Color(0x400C1A3A);
+  static const plainFill = Color(0x80FFFFFF);
 
   /// `DELETE EVERYTHING`: the object sheet's destructive red, the only
-  /// non-lime accent in the app, at outline strength.
-  static const destructiveOutline = Color(0xCCFF5A5A);
-  static const destructiveFill = Color(0x0AFF5A5A);
+  /// non-cobalt accent in the app, at outline strength.
+  static const destructiveOutline = Color(0xCCC4182B);
+  static const destructiveFill = Color(0x0AC4182B);
   static const destructive = ObjectColors.destructive;
 }
 
@@ -46,7 +46,7 @@ abstract final class SettingsText {
     color: SpecColors.ink85,
   );
 
-  /// `Keep your specs safe.` 11pt on a 14.6pt line, so two lines keep a card
+  /// `Keep your details safe.` 11pt on a 14.6pt line, so two lines keep a card
   /// at the design's 74pt.
   static const rowDetail = TextStyle(
     fontFamily: SpecFonts.display,
@@ -55,7 +55,7 @@ abstract final class SettingsText {
     color: SpecColors.ink62,
   );
 
-  /// `SPEC 1.1.0 (5)` under `ABOUT`.
+  /// `Cotter 1.1.0 (5)` under `ABOUT`.
   static const rowVersion = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 10,

@@ -38,7 +38,7 @@ Future<_Taps> _pump(
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: SettingsScreen(
-          version: 'SPEC 1.0.0 (1)',
+          version: 'Cotter 1.0.0 (1)',
           counts: _counts,
           storage: '2.1 MB',
           status: status,
@@ -55,7 +55,7 @@ Future<_Taps> _pump(
 }
 
 const _longStatus =
-    'This backup is from a newer version of SPEC. Update SPEC and try again.';
+    'This backup is from a newer version of Cotter. Update Cotter and try again.';
 
 Future<void> _pumpResponsiveSettings(
   WidgetTester tester, {
@@ -67,7 +67,7 @@ Future<void> _pumpResponsiveSettings(
   await pumpResponsive(
     tester,
     SettingsScreen(
-      version: 'SPEC 1.0.0 (1)',
+      version: 'Cotter 1.0.0 (1)',
       counts: _counts,
       storage: '2.1 MB',
       status: status,
@@ -250,7 +250,7 @@ void main() {
       );
       expect(
         specReferenceCanvas.height -
-            tester.getRect(find.text('SPEC 1.0.0 (1)')).bottom,
+            tester.getRect(find.text('Cotter 1.0.0 (1)')).bottom,
         greaterThanOrEqualTo(34.0),
       );
     });
@@ -279,7 +279,7 @@ void main() {
       'EXPORT BACKUP',
       'RESTORE FROM BACKUP',
       'DELETE EVERYTHING',
-      'SPEC 1.0.0 (1)',
+      'Cotter 1.0.0 (1)',
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
@@ -291,14 +291,14 @@ void main() {
     await _pump(
       tester,
       status:
-          'This backup is from a newer version of SPEC. Update SPEC and '
+          'This backup is from a newer version of Cotter. Update Cotter and '
           'try again.',
     );
     await tester.pumpAndSettle();
 
     // Assert
     expect(tester.takeException(), isNull);
-    final version = tester.getRect(find.text('SPEC 1.0.0 (1)'));
+    final version = tester.getRect(find.text('Cotter 1.0.0 (1)'));
     expect(version.bottom, lessThanOrEqualTo(_canvas.height));
   });
 

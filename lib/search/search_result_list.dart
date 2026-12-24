@@ -31,8 +31,8 @@ class SearchResultList extends StatelessWidget {
       motion: _motion,
       itemBuilder: (context, result, index, isLeaving) => SearchResultRow(
         result: result,
-        // A row on its way out gives up the lime, so the best match is never
-        // lime twice while the old top row fades.
+        // A row on its way out gives up the cobalt, so the best match is never
+        // cobalt twice while the old top row fades.
         isBest: index == 0 && !isLeaving,
         onTap: () => onOpen?.call(result),
       ),

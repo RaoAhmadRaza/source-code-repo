@@ -96,7 +96,7 @@ final class BackupActionsProvider
   }
 }
 
-String _$backupActionsHash() => r'07f1963c549f3c2e24e196b68baa9f48b155a220';
+String _$backupActionsHash() => r'8a41a7f62651a2a38ffa2d154229cbaf053413c0';
 
 /// The data-control actions a screen can trigger: export, restore, wipe.
 ///

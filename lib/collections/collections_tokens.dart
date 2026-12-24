@@ -4,44 +4,44 @@ import 'package:spec/theme/spec_tokens.dart';
 
 /// Screen 06's own surfaces, lifted from `SPEC Screens.dc.html`.
 abstract final class CollectionsColors {
-  /// The `SPEC` pill, a shade brighter than the `EDIT` pill beside it.
-  static const specPillFill = Color(0x12FFFFFF);
-  static const specPillBorder = Color(0x29FFFFFF);
-  static const editPillFill = Color(0x0FFFFFFF);
-  static const editPillBorder = Color(0x24FFFFFF);
+  /// The `COTTER` pill, a shade brighter than the `EDIT` pill beside it.
+  static const specPillFill = Color(0xA6FFFFFF);
+  static const specPillBorder = Color(0x290C1A3A);
+  static const editPillFill = Color(0x99FFFFFF);
+  static const editPillBorder = Color(0x240C1A3A);
 
-  /// `DONE`'s border, the same lime outline `EXPORT` wears.
-  static const limeOutline = Color(0x66D7FF3E);
-  static const limeFill = Color(0x14D7FF3E);
+  /// `DONE`'s border, the same cobalt outline `EXPORT` wears.
+  static const accentOutline = Color(0x661D3BFF);
+  static const accentFill = Color(0x141D3BFF);
 
   /// `EXPORT`'s fill at the peak of its tap flash.
-  static const limeFlash = Color(0x33D7FF3E);
+  static const accentFlash = Color(0x331D3BFF);
 
   /// Above the first zone row, and between the rows.
-  static const ruleStrong = Color(0x29FFFFFF);
-  static const hairline = Color(0x14FFFFFF);
+  static const ruleStrong = Color(0x290C1A3A);
+  static const hairline = Color(0x140C1A3A);
 
-  static const thumbBorder = Color(0x24FFFFFF);
+  static const thumbBorder = Color(0x240C1A3A);
 
   /// `+ NEW ZONE`.
-  static const chipFill = Color(0x0DFFFFFF);
-  static const chipBorder = Color(0x24FFFFFF);
+  static const chipFill = Color(0x8CFFFFFF);
+  static const chipBorder = Color(0x240C1A3A);
 
   /// A zone row's background while pressed.
-  static const rowPress = Color(0x0AFFFFFF);
+  static const rowPress = Color(0x0A0C1A3A);
 
   /// The ghost rows of the empty state.
-  static const ghostName = Color(0x47F5F6F7);
-  static const ghostCount = Color(0x33F5F6F7);
+  static const ghostName = Color(0x660C1A3A);
+  static const ghostCount = Color(0x4D0C1A3A);
 
   /// The rename and new-zone fields' underline.
-  static const fieldUnderline = Color(0x4DFFFFFF);
+  static const fieldUnderline = Color(0x4D0C1A3A);
 
   /// The `×` circle beside each row in edit mode.
-  static const removeBorder = Color(0x33FFFFFF);
+  static const removeBorder = Color(0x330C1A3A);
 
   /// The lifted row's shadow while it is dragged.
-  static const liftShadow = Color(0x8C000000);
+  static const liftShadow = Color(0x240C1A3A);
 }
 
 /// Letter spacing is absolute points, so the design's `em` values are

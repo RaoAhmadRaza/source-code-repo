@@ -34,8 +34,8 @@ final _warmupCap = _masterDuration + _warmupGrace;
 const _rise = Cubic(0.16, 1, 0.3, 1);
 const _progressCurve = Cubic(0.4, 0, 0.2, 1);
 
-const _letters = ['S', 'P', 'E', 'C'];
-const _letterStagger = 0.07;
+const _letters = ['C', 'O', 'T', 'T', 'E', 'R'];
+const _letterStagger = 0.042;
 const _letterSpan = 0.22;
 const _letterRise = 26.0;
 const _letterScaleFrom = 0.94;
@@ -60,10 +60,10 @@ const _designWidth = 402.0;
 const _designHeight = 874.0;
 
 /// Side air the wordmark keeps inside the centre column before it starts to
-/// scale down. Without it the four glyphs touch the edge on a 320pt phone.
+/// scale down. Without it the six glyphs touch the edge on a narrow phone.
 const _wordmarkGutter = 24.0;
 
-/// SPEC splash (design file screen 12), rebuilt 1:1 at 402 x 874 pt.
+/// Cotter splash (design file screen 12), rebuilt 1:1 at 402 x 874 pt.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onDone, this.warmup});
 
@@ -141,7 +141,7 @@ class _SplashScreenState extends State<SplashScreen>
             FlutterErrorDetails(
               exception: error,
               stack: stack,
-              library: 'spec splash',
+              library: 'cotter splash',
               context: ErrorDescription(
                 'warmup failed; continuing to the next route anyway',
               ),
@@ -304,7 +304,7 @@ class _SplashScreenState extends State<SplashScreen>
             _taglineAnim,
             fade,
             const Text(
-              'REMEMBER THE SPECS\nFORGET THE SEARCH',
+              'KEEP THE DETAILS\nLOSE THE GUESSWORK',
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

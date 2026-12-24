@@ -38,7 +38,7 @@ class ObjectActionBar extends StatefulWidget {
   /// The pill's 0.94 dip and settle.
   final Animation<double> pillPress;
 
-  /// 0 → 1 as the lime ring expands out of the pill.
+  /// 0 → 1 as the cobalt ring expands out of the pill.
   final Animation<double> ring;
 
   final ValueChanged<BarAction> onAction;
@@ -246,7 +246,7 @@ class _CrossFade extends StatelessWidget {
   }
 }
 
-/// The lime pill. Its text changes in edit mode; its geometry never does.
+/// The cobalt pill. Its text changes in edit mode; its geometry never does.
 class _Pill extends StatelessWidget {
   const _Pill({
     super.key,
@@ -301,7 +301,7 @@ class _Pill extends StatelessWidget {
   }
 }
 
-/// A 1.5pt lime outline that grows out of the pill and fades as it goes.
+/// A 1.5pt cobalt outline that grows out of the pill and fades as it goes.
 class _Ring extends StatelessWidget {
   const _Ring(this.t);
 

@@ -7,16 +7,16 @@ import 'package:spec/theme/spec_tokens.dart';
 /// chrome. The header, the search pill and the return bar's glass are
 /// Search's and 07's, and are reused from there rather than restated.
 abstract final class ManualColors {
-  /// `rgba(255,255,255,0.16)`, heavier than a list divider.
-  static const ruleStrong = Color(0x29FFFFFF);
+  /// Heavier than a list divider.
+  static const ruleStrong = Color(0x290C1A3A);
 
   /// Field rows, at rest and focused. Only colour moves; geometry never does.
-  static const fieldFill = Color(0x0FFFFFFF);
-  static const fieldBorder = Color(0x24FFFFFF);
-  static const fieldFillFocused = Color(0x17FFFFFF);
-  static const fieldBorderFocused = Color(0x47FFFFFF);
+  static const fieldFill = Color(0x99FFFFFF);
+  static const fieldBorder = Color(0x240C1A3A);
+  static const fieldFillFocused = Color(0xF2FFFFFF);
+  static const fieldBorderFocused = Color(0x470C1A3A);
 
-  static const buttonDisabledFill = Color(0x1AFFFFFF);
+  static const buttonDisabledFill = Color(0x140C1A3A);
 }
 
 abstract final class ManualText {
@@ -91,7 +91,7 @@ abstract final class ManualText {
     color: SpecColors.ink80,
   );
 
-  /// 11pt / 0.16em / 500 on lime.
+  /// 11pt / 0.16em / 500 on cobalt.
   static const barPill = TextStyle(
     fontFamily: SpecFonts.mono,
     fontWeight: FontWeight.w500,

@@ -73,7 +73,7 @@ Future<void> _pump(WidgetTester tester, FakeBackupActions fake) async {
     ProviderScope(
       overrides: [
         backupActionsProvider.overrideWith(() => fake),
-        appVersionProvider.overrideWith((ref) async => 'SPEC 1.0.0 (1)'),
+        appVersionProvider.overrideWith((ref) async => 'Cotter 1.0.0 (1)'),
         storageBytesProvider.overrideWith((ref) async => 2100000),
         archiveCountsProvider.overrideWith(
           (ref) => Stream.value(const ArchiveCounts(objects: 41, photos: 96)),
@@ -97,14 +97,14 @@ void main() {
     // Assert
     expect(find.text('41 OBJECTS · 96 PHOTOS'), findsOneWidget);
     expect(find.text('2.1 MB'), findsOneWidget);
-    expect(find.text('SPEC 1.0.0 (1)'), findsOneWidget);
+    expect(find.text('Cotter 1.0.0 (1)'), findsOneWidget);
   });
 
   testWidgets('restore picks, inspects, asks twice, then restores', (
     tester,
   ) async {
     // Arrange
-    final fake = FakeBackupActions(picked: File('spec-backup.zip'));
+    final fake = FakeBackupActions(picked: File('cotter-backup.zip'));
     await _pump(tester, fake);
 
     // Act
@@ -145,11 +145,11 @@ void main() {
     expect(fake.calls, ['delete']);
   });
 
-  testWidgets('a backup SPEC cannot read shows its reason', (tester) async {
+  testWidgets('a backup Cotter cannot read shows its reason', (tester) async {
     // Arrange
-    const reason = 'This backup is from a newer version of SPEC.';
+    const reason = 'This backup is from a newer version of Cotter.';
     final fake = FakeBackupActions(
-      picked: File('spec-backup.zip'),
+      picked: File('cotter-backup.zip'),
       inspectError: const BackupFormatException(reason),
     );
     await _pump(tester, fake);

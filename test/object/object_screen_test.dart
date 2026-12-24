@@ -418,7 +418,7 @@ void main() {
       expect(back.size, const Size(40, 40));
 
       // 62 + 40 + 24. The glass chip's 1pt border makes it the taller of the
-      // two, so — as in the CSS, where the row centres them — the lime chip
+      // two, so — as in the CSS, where the row centres them — the cobalt chip
       // sits a point lower.
       final subZone = _rectOf(tester, find.byType(SubZoneChip));
       final zone = _rectOf(tester, find.byType(ZoneChipFrame));
@@ -438,19 +438,19 @@ void main() {
       expect(bar.right, _canvas.width - 22);
     });
 
-    testWidgets('exactly two lime fills: the zone chip and REPLACED', (
+    testWidgets('exactly two cobalt fills: the zone chip and REPLACED', (
       tester,
     ) async {
       await _pump(tester);
 
-      final lime = tester
+      final cobalt = tester
           .widgetList<DecoratedBox>(find.byType(DecoratedBox))
           .where(
             (box) =>
                 box.decoration is BoxDecoration &&
                 (box.decoration as BoxDecoration).color == SpecColors.accent,
           );
-      expect(lime, hasLength(2));
+      expect(cobalt, hasLength(2));
     });
 
     testWidgets('the photo cuts face each other across the gap', (
@@ -595,7 +595,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 120));
 
-      // Mid-ring: a lime outline exists while it expands.
+      // Mid-ring: a cobalt outline exists while it expands.
       final ring = find.byWidgetPredicate(
         (w) =>
             w is DecoratedBox &&
@@ -1005,7 +1005,7 @@ void main() {
       expect(nextDueText(tester).data, '10 JUL 2090');
     });
 
-    testWidgets('an overdue date is lime', (tester) async {
+    testWidgets('an overdue date is cobalt', (tester) async {
       await _pump(tester, object: bulbDue(lastReplaced: '2020-01-15'));
 
       expect(nextDueText(tester).data, '15 JUL 2020');

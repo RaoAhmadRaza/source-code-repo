@@ -34,7 +34,7 @@ class ObjectView {
 
   final int id;
 
-  /// `BEDROOM`, already uppercased by the caller. Fills the lime chip.
+  /// `BEDROOM`, already uppercased by the caller. Fills the cobalt chip.
   final String zone;
 
   /// `CEILING`, the glass chip beside it. Absent for an unplaced object.

@@ -345,7 +345,7 @@ void main() {
       expect(find.text('EXPORT'), findsOneWidget);
     });
 
-    testWidgets('only the strictly largest count is lime', (tester) async {
+    testWidgets('only the strictly largest count is cobalt', (tester) async {
       // Arrange & Act
       await _pump(
         tester,
@@ -378,7 +378,7 @@ void main() {
       }
     });
 
-    testWidgets('ON DEVICE is lime text and EXPORT is outline, not fill', (
+    testWidgets('ON DEVICE is cobalt text and EXPORT is outline, not fill', (
       tester,
     ) async {
       // Arrange & Act
@@ -458,7 +458,7 @@ void main() {
         find
             .ancestor(
               of: find.byWidgetPredicate(
-                (w) => w is ColoredBox && w.color == const Color(0x1AFFFFFF),
+                (w) => w is ColoredBox && w.color == const Color(0x1A0C1A3A),
               ),
               matching: find.byType(AnimatedOpacity),
             )
@@ -1008,7 +1008,7 @@ void main() {
         CollectionZone(id: i + 1, name: 'Zone $i', count: i),
     ];
     await _pump(tester, CollectionsScreen(zones: many, objects: 45, photos: 0));
-    final pillTopAtRest = tester.getTopLeft(find.text('SPEC')).dy;
+    final pillTopAtRest = tester.getTopLeft(find.text('COTTER')).dy;
 
     // Act
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));

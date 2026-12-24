@@ -73,7 +73,7 @@ class GlassCircle extends StatelessWidget {
   }
 }
 
-/// `CEILING`, on glass beside the lime zone chip.
+/// `CEILING`, on glass beside the cobalt zone chip.
 class SubZoneChip extends StatelessWidget {
   const SubZoneChip({super.key, required this.label});
 
@@ -111,7 +111,7 @@ class MetaRow extends StatelessWidget {
   final String label;
   final Widget value;
 
-  /// 0 → 1 → 0 as the label flashes lime.
+  /// 0 → 1 → 0 as the label flashes cobalt.
   final Animation<double>? labelFlash;
 
   final double bottomPadding;

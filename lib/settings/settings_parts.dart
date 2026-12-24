@@ -143,7 +143,7 @@ class _Disc extends StatelessWidget {
   }
 }
 
-/// The three tones an action can take. Lime is the one thing to do, red is
+/// The three tones an action can take. Cobalt is the one thing to do, red is
 /// the one thing that cannot be undone, and everything else stays quiet.
 enum SettingsPillTone { accent, plain, destructive }
 

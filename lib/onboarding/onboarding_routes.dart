@@ -72,7 +72,7 @@ class _FirstObjectRouteState extends ConsumerState<FirstObjectRoute> {
           unawaited(ref.read(onboardingCompletedProvider.notifier).complete()),
       onCapture: () => unawaited(_capture()),
       onAdd: (suggestion) => unawaited(_add(suggestion)),
-      // Contain, on the frame's own dark tile: a cover crop cuts the text off
+      // Contain, on the frame's own tile: a cover crop cuts the text off
       // a portrait shot of a label, and the label is the point.
       preview: _photo == null
           ? null

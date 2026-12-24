@@ -9,8 +9,8 @@ const _buttonRadius = BorderRadius.all(Radius.circular(999));
 const _shadowBlur = 34.0;
 const _shadowOffset = Offset(0, 14);
 
-/// Transparent lime, so the shadow fades rather than popping when enabled.
-const _shadowOff = Color(0x00D7FF3E);
+/// Transparent cobalt, so the shadow fades rather than popping when enabled.
+const _shadowOff = Color(0x001D3BFF);
 
 const _stateDuration = Duration(milliseconds: 200);
 const _pressDownDuration = Duration(milliseconds: 100);
@@ -18,7 +18,7 @@ const _pressUpDuration = Duration(milliseconds: 140);
 const _pressScale = 0.96;
 const _instant = Duration.zero;
 
-/// `ADD MANUALLY`. The only lime fill on screen, and grey while `NAME` is
+/// `ADD MANUALLY`. The only cobalt fill on screen, and grey while `NAME` is
 /// empty — never red, never shaking.
 class ManualAddButton extends StatefulWidget {
   const ManualAddButton({

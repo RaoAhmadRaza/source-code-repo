@@ -50,7 +50,7 @@ void main() {
   });
 
   testWidgets(
-    'the name flies into the chip: text shrinks, lime fades in late',
+    'the name flies into the chip: text shrinks, cobalt fades in late',
     (tester) async {
       // Arrange
       await _flyToChip(tester);
@@ -77,7 +77,7 @@ void main() {
       expect(
         (earlyFill.decoration! as BoxDecoration).color!.a,
         0,
-        reason: 'no lime before the back half of the flight',
+        reason: 'no cobalt before the back half of the flight',
       );
       final landed = tester.widget<Text>(find.text('HOME'));
       expect(landed.style!.color, SpecColors.onAccent);

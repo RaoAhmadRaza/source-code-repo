@@ -125,7 +125,7 @@ class PhotoHero extends StatelessWidget {
 /// Where a zone chip flies in from, and how it gets here.
 ///
 /// Two origins, because there are two ways into this screen. Home's glass chip
-/// becomes lime; Search's plain mono line grows a lime fill behind it.
+/// becomes cobalt; Search's plain mono line grows a cobalt fill behind it.
 @immutable
 class ZoneChipOrigin {
   const ZoneChipOrigin({
@@ -143,14 +143,16 @@ class ZoneChipOrigin {
       fontFamily: SpecFonts.mono,
       fontSize: 9.5,
       letterSpacing: 2.09,
-      color: SpecColors.ink,
+      color: SpecColors.onPhoto,
       decoration: TextDecoration.none,
     ),
     fill: Color(0x1AFFFFFF),
     border: Color(0x33FFFFFF),
     padding: EdgeInsets.symmetric(horizontal: 11, vertical: 6),
     blur: 14,
-    fillFadeStart: 0.60,
+    // Early, because the light label is only readable over the photo and the
+    // chip leaves that for the light page almost at once.
+    fillFadeStart: 0.15,
   );
 
   /// Search's zone line: no chip at all until the fill arrives behind it.
@@ -175,7 +177,7 @@ class ZoneChipOrigin {
   final EdgeInsets padding;
   final double blur;
 
-  /// The point in the flight where the lime fill starts to arrive. Before it,
+  /// The point in the flight where the cobalt fill starts to arrive. Before it,
   /// the chip still reads as it did on the card it left.
   final double fillFadeStart;
 
@@ -185,7 +187,7 @@ class ZoneChipOrigin {
   };
 }
 
-/// The zone chip, lerped from its origin to this screen's lime pill.
+/// The zone chip, lerped from its origin to this screen's cobalt pill.
 class ZoneChipHero extends StatelessWidget {
   const ZoneChipHero({
     super.key,
@@ -217,7 +219,7 @@ class ZoneChipHero extends StatelessWidget {
   }
 }
 
-/// One chip drawn anywhere between its origin and its lime resting state.
+/// One chip drawn anywhere between its origin and its cobalt resting state.
 ///
 /// The screen renders it at `t: 1`; the flight walks it there.
 class ZoneChipFrame extends StatelessWidget {
@@ -260,7 +262,7 @@ class ZoneChipFrame extends StatelessWidget {
       ),
     );
 
-    // Once the lime has arrived there is nothing left to see through, so the
+    // Once the cobalt has arrived there is nothing left to see through, so the
     // blur is dropped rather than paid for.
     if (sigma <= 0) return ClipRRect(borderRadius: radius, child: chip);
     return ClipRRect(

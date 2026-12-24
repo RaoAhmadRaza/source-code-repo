@@ -340,8 +340,8 @@ void main() {
     await _pump(tester, const HomeScreen(objects: []));
 
     // Byte-identical header is what makes filling the shelf feel continuous.
-    // Both the pill and the wordmark read SPEC.
-    expect(find.text('SPEC'), findsNWidgets(2));
+    // Both the pill and the wordmark read COTTER.
+    expect(find.text('COTTER'), findsNWidgets(2));
     expect(
       find.text("REMEMBER THE THINGS\nYOU SHOULDN'T HAVE TO."),
       findsOneWidget,

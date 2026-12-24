@@ -183,7 +183,7 @@ void main() {
 
     await tester.enterText(
       find.descendant(
-        of: find.widgetWithText(Row, 'SPEC'),
+        of: find.widgetWithText(Row, 'DETAIL'),
         matching: find.byType(TextField),
       ),
       '3 cup · 60 mm',

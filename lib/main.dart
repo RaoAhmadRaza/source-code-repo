@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker_android/image_picker_android.dart';
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
@@ -18,6 +19,13 @@ void main() {
   runApp(const ProviderScope(child: SpecApp()));
 }
 
+/// [SystemUiOverlayStyle.dark] only darkens the status bar; on Android it still
+/// asks for a black navigation bar with light buttons.
+final _systemBars = SystemUiOverlayStyle.dark.copyWith(
+  systemNavigationBarColor: SpecColors.bg,
+  systemNavigationBarIconBrightness: Brightness.dark,
+);
+
 class SpecApp extends ConsumerWidget {
   const SpecApp({super.key});
 
@@ -29,11 +37,11 @@ class SpecApp extends ConsumerWidget {
     ref.listen(reminderSyncProvider, (_, _) {});
 
     return MaterialApp.router(
-      title: 'SPEC',
+      title: 'Cotter',
       debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(routerProvider),
       theme: ThemeData(
-        brightness: Brightness.dark,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: SpecColors.bg,
       ),
       // The splash sits above the router so it can cross-fade out while the
@@ -61,7 +69,11 @@ class SpecApp extends ConsumerWidget {
             color: SpecColors.ink,
             decoration: TextDecoration.none,
           ),
-          child: SplashGate(child: child!),
+          // Every screen is light, so the clock and battery are drawn dark.
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: _systemBars,
+            child: SplashGate(child: child!),
+          ),
         ),
       ),
     );

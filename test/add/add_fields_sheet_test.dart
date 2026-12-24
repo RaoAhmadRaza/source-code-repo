@@ -99,7 +99,7 @@ Finder get _notesField => find.descendant(
 String _value(WidgetTester tester) =>
     tester.widget<EditableText>(_valueField).controller.text;
 
-/// The hand-drawn caret: the only 2pt-wide lime box.
+/// The hand-drawn caret: the only 2pt-wide cobalt box.
 Finder get _caret => find.byWidgetPredicate(
   (w) => w is ColoredBox && w.color == SpecColors.accent,
 );
@@ -259,24 +259,24 @@ void main() {
       expect(others.every((size) => size <= 18), isTrue);
     });
 
-    testWidgets('exactly one lime text and one lime chip at rest', (
+    testWidgets('exactly one cobalt text and one cobalt chip at rest', (
       tester,
     ) async {
       await _pumpSheet(tester);
       await tester.pump(_settle);
 
-      final limeTexts = tester
+      final accentTexts = tester
           .widgetList<Text>(find.byType(Text))
           .where((t) => t.style?.color == SpecColors.accent)
           .map((t) => t.data);
-      expect(limeTexts, ['WHAT DO YOU NEED TO REMEMBER?']);
+      expect(accentTexts, ['WHAT DO YOU NEED TO REMEMBER?']);
 
-      final limeChips = tester
+      final accentChips = tester
           .widgetList<AnimatedContainer>(find.byType(AnimatedContainer))
           .where(
             (c) => (c.decoration! as BoxDecoration).color == SpecColors.accent,
           );
-      expect(limeChips, hasLength(1));
+      expect(accentChips, hasLength(1));
     });
 
     testWidgets('the cut corners face each other across the gap', (

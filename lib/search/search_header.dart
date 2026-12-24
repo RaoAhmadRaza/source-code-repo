@@ -13,9 +13,9 @@ const _countFadeDuration = Duration(milliseconds: 160);
 
 /// A glass label on the left, `CANCEL` on the right.
 ///
-/// Search's `SPEC` and the add flow's `STEP 1 / 3` are the same row.
+/// Search's `COTTER` and the add flow's `STEP 1 / 3` are the same row.
 class SearchHeaderRow extends StatelessWidget {
-  const SearchHeaderRow({super.key, this.label = 'SPEC', this.onCancel});
+  const SearchHeaderRow({super.key, this.label = 'COTTER', this.onCancel});
 
   final String label;
   final VoidCallback? onCancel;

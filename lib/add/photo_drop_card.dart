@@ -122,7 +122,7 @@ class _PhotoDropCardState extends State<PhotoDropCard> {
     );
   }
 
-  /// Contain, on the card's own dark tile: a cover crop cuts the text off a
+  /// Contain, on the card's own tile: a cover crop cuts the text off a
   /// portrait shot of a label, and the label is what the photo is for.
   Widget _buildPhoto() {
     return AnimatedSwitcher(

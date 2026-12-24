@@ -14,7 +14,7 @@ import 'package:spec/data/photo_store.dart';
 
 export 'package:spec/data/backup_format.dart' show BackupFormatException;
 
-// Size caps on what a zip may make SPEC read. A real archive of thousands of
+// Size caps on what a zip may make Cotter read. A real archive of thousands of
 // objects with photos is a few hundred megabytes; past these it is damage or
 // hostility, and either way reading on would only end in a crash.
 const kMaxBackupZipBytes = 1024 * 1024 * 1024;
@@ -55,7 +55,7 @@ class BackupService {
   @visibleForTesting
   final int maxJsonBytes;
 
-  /// Writes `spec-backup-YYYY-MM-DD.zip` into [into] and returns it.
+  /// Writes `cotter-backup-YYYY-MM-DD.zip` into [into] and returns it.
   ///
   /// A photo whose file is gone is left out of the JSON as well as the zip,
   /// so a restore never meets a reference it cannot satisfy.
@@ -82,7 +82,7 @@ class BackupService {
       ],
     );
 
-    final zip = File(p.join(into.path, 'spec-backup-${_day(stamp)}.zip'));
+    final zip = File(p.join(into.path, 'cotter-backup-${_day(stamp)}.zip'));
     final encoder = ZipFileEncoder()..create(zip.path);
     try {
       encoder.addArchiveFile(
@@ -102,7 +102,7 @@ class BackupService {
 
   /// Validates [zip] and counts what it holds. Touches nothing.
   ///
-  /// Throws [BackupFormatException] for anything SPEC cannot restore.
+  /// Throws [BackupFormatException] for anything Cotter cannot restore.
   Future<BackupSummary> inspect(File zip) =>
       _withBackup(zip, (backup, _) async => _summarise(backup));
 
@@ -258,17 +258,17 @@ class BackupService {
     try {
       archive = ZipDecoder().decodeStream(input);
     } on FormatException {
-      throw const BackupFormatException('This file is not a SPEC backup.');
+      throw const BackupFormatException('This file is not a Cotter backup.');
     } on RangeError {
       // A truncated zip runs the decoder off the end of its buffer, which it
       // reports as RangeError rather than a format error. Untrusted bytes, so
       // this is bad input, not a bug here.
-      throw const BackupFormatException('This file is not a SPEC backup.');
+      throw const BackupFormatException('This file is not a Cotter backup.');
     }
     for (final entry in archive) {
       if (!_isSafeEntry(entry)) {
         throw const BackupFormatException(
-          'This backup contains a file SPEC will not open.',
+          'This backup contains a file Cotter will not open.',
         );
       }
     }
@@ -303,7 +303,7 @@ class BackupService {
           entry,
     ];
     if (candidates.isEmpty) {
-      throw const BackupFormatException('This file is not a SPEC backup.');
+      throw const BackupFormatException('This file is not a Cotter backup.');
     }
     if (candidates.length > 1) {
       throw const BackupFormatException(

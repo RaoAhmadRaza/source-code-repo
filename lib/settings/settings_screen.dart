@@ -35,7 +35,7 @@ const _busyFade = Duration(milliseconds: 160);
 /// Actions stay visible while one runs, but read as unavailable.
 const _busyOpacity = 0.4;
 
-/// Screen 5: what SPEC holds, where it lives, and the three ways to take it
+/// Screen 5: what Cotter holds, where it lives, and the three ways to take it
 /// out, bring it back, or wipe it.
 ///
 /// Pure presentation driven by callbacks, so its tests build it directly with
@@ -54,7 +54,7 @@ class SettingsScreen extends StatefulWidget {
     required this.onDeleteEverything,
   });
 
-  /// `SPEC 1.1.0 (5)`.
+  /// `Cotter 1.1.0 (5)`.
   final String version;
 
   /// What the title line and the two count cards read.
@@ -214,7 +214,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     );
   }
 
-  /// Backup is the one card that does something: it exports, like the lime
+  /// Backup is the one card that does something: it exports, like the cobalt
   /// pill below it. The rest only report.
   Widget _buildCards() {
     return Column(
@@ -226,7 +226,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             label: 'BACKUP',
             value: 'OFF',
             valueStyle: SettingsText.rowState,
-            detail: 'Keep your specs safe.\nA backup is a file you keep.',
+            detail: 'Keep your details safe.\nA backup is a file you keep.',
             onTap: widget.onExport,
           ),
         ),
@@ -235,7 +235,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           glyph: SettingsGlyph.phone,
           label: 'ON THIS PHONE',
           value: '${widget.counts.objects}',
-          detail: 'Objects saved in SPEC\non this device.',
+          detail: 'Objects saved in Cotter\non this device.',
         ),
         const SizedBox(height: _cardGap),
         SettingsCard(
@@ -249,7 +249,7 @@ class _SettingsScreenState extends State<SettingsScreen>
           glyph: SettingsGlyph.storage,
           label: 'STORAGE',
           value: widget.storage,
-          detail: 'Space used by SPEC\non this device.',
+          detail: 'Space used by Cotter\non this device.',
         ),
       ],
     );

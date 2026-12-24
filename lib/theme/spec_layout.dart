@@ -20,7 +20,7 @@ abstract final class SpecLayout {
   static bool isExpanded(BuildContext context) =>
       MediaQuery.sizeOf(context).shortestSide >= expandedBreakpoint;
 
-  /// The widest a column of SPEC's display type stays readable. Without the
+  /// The widest a column of Cotter's display type stays readable. Without the
   /// cap, a 54–108pt headline runs the full 1280pt of a landscape iPad and
   /// the eye loses the line.
   static const double maxContentWidth = 560.0;

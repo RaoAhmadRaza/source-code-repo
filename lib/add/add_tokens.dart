@@ -8,70 +8,69 @@ import 'package:spec/theme/spec_tokens.dart';
 /// The sheet is the only surface in the app with live content behind it, so
 /// its glass is heavier than anything in [SpecColors] and earns its own file.
 abstract final class AddColors {
-  /// `rgba(28,30,32,0.72)`.
-  static const sheetFill = Color(0xB81C1E20);
+  /// Near-white at 90%.
+  static const sheetFill = Color(0xE6F8FAFE);
 
-  /// The lit top edge, `rgba(255,255,255,0.16)`.
-  static const sheetBorder = Color(0x29FFFFFF);
+  /// The top edge.
+  static const sheetBorder = Color(0x290C1A3A);
 
-  /// `0 -30px 60px rgba(0,0,0,0.5)`, cast upward.
-  static const sheetShadow = Color(0x80000000);
+  /// Cast upward.
+  static const sheetShadow = Color(0x210C1A3A);
 
-  /// `rgba(255,255,255,0.25)`.
-  static const handle = Color(0x40FFFFFF);
+  static const handle = Color(0x400C1A3A);
 
-  /// The photo card's edge, `rgba(255,255,255,0.16)`.
-  static const cardBorder = Color(0x29FFFFFF);
+  /// The photo card's edge.
+  static const cardBorder = Color(0x290C1A3A);
 
   /// The `+ PHOTO` chip and the clear disc share one glass recipe.
-  static const chipFill = Color(0x1FFFFFFF);
-  static const chipBorder = Color(0x33FFFFFF);
+  static const chipFill = Color(0xE0FFFFFF);
+  static const chipBorder = Color(0x330C1A3A);
 
-  /// Unselected type tiles: `rgba(255,255,255,0.05)` on `rgba(…,0.14)`.
-  static const tileFill = Color(0x0DFFFFFF);
-  static const tileBorder = Color(0x24FFFFFF);
+  /// Unselected type tiles.
+  static const tileFill = Color(0x8CFFFFFF);
+  static const tileBorder = Color(0x240C1A3A);
 
-  /// The selected tile is a lime *outline*, so its fill stays a tint.
-  static const selectedTileFill = Color(0x1AD7FF3E);
-  static const selectedTileShadow = Color(0x1FD7FF3E);
+  /// The selected tile is a cobalt *outline*, so its fill stays a tint.
+  static const selectedTileFill = Color(0x1A1D3BFF);
+  static const selectedTileShadow = Color(0x1F1D3BFF);
 
   /// A shadow that lerps to [selectedTileShadow] without the box resizing.
-  static const tileShadowIdle = Color(0x00D7FF3E);
+  static const tileShadowIdle = Color(0x001D3BFF);
 
-  /// `0 14px 34px rgba(215,255,62,0.2)` under CONTINUE.
-  static const continueShadow = Color(0x33D7FF3E);
+  /// `0 14px 34px` under CONTINUE.
+  static const continueShadow = Color(0x331D3BFF);
 
   /// Sits over the blurred Home to stand in for its `opacity: 0.3`: dropping
   /// the layer to 30% over `bg` is the same as painting `bg` at 70% on top.
-  static const backdropDim = Color(0xB30A0B0C);
+  static const backdropDim = Color(0xB3EEF2F8);
 
-  /// `rgba(0,0,0,0.35)`, the scrim that rides in with the sheet.
-  static const scrim = Color(0x59000000);
+  /// The scrim that rides in with the sheet.
+  static const scrim = Color(0x400C1A3A);
 
   // Step 05, the fields.
 
-  /// `rgba(28,30,32,0.74)`: a touch heavier, because the sheet covers more.
-  static const fieldsSheetFill = Color(0xBD1C1E20);
+  /// A touch heavier, because the sheet covers more.
+  static const fieldsSheetFill = Color(0xEBF8FAFE);
 
   /// Home at 22% rather than 30%, as `bg` at 78% over it.
-  static const fieldsBackdropDim = Color(0xC70A0B0C);
+  static const fieldsBackdropDim = Color(0xC7EEF2F8);
 
   /// The 1.5pt rule under the value.
-  static const fieldRule = Color(0x4DFFFFFF);
+  static const fieldRule = Color(0x4D0C1A3A);
 
   /// Above the field block.
-  static const sectionRule = Color(0x24FFFFFF);
+  static const sectionRule = Color(0x240C1A3A);
 
   /// Above the reminder row.
-  static const hairline = Color(0x14FFFFFF);
+  static const hairline = Color(0x140C1A3A);
 
-  static const kindChipBorder = Color(0x24FFFFFF);
+  static const kindChipBorder = Color(0x240C1A3A);
 
-  static const slotBorder = Color(0x29FFFFFF);
-  static const locationFill = Color(0x0FFFFFFF);
-  static const locationBorder = Color(0x24FFFFFF);
+  static const slotBorder = Color(0x290C1A3A);
+  static const locationFill = Color(0x99FFFFFF);
+  static const locationBorder = Color(0x240C1A3A);
 
-  static const saveDisabled = Color(0x1AFFFFFF);
+  static const saveDisabled = Color(0x140C1A3A);
 }
 
 abstract final class AddText {
@@ -101,7 +100,7 @@ abstract final class AddText {
     color: SpecColors.ink80,
   );
 
-  /// Full white w600 — the lime lives in the container, never the label.
+  /// Full ink w600 — the cobalt lives in the container, never the label.
   static const tileLabelSelected = TextStyle(
     fontFamily: SpecFonts.display,
     fontWeight: FontWeight.w600,
@@ -126,7 +125,7 @@ abstract final class AddText {
     color: SpecColors.ink62,
   );
 
-  /// The only lime text on the screen. 11pt / 0.28em.
+  /// The only cobalt text on the screen. 11pt / 0.28em.
   static const prompt = TextStyle(
     fontFamily: SpecFonts.mono,
     fontSize: 11,
