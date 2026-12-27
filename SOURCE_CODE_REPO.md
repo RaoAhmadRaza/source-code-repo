@@ -97,8 +97,8 @@ lib/
 ## Getting started
 
 ```bash
-git clone https://github.com/RaoAhmadRaza/cotter.git
-cd cotter
+git clone https://github.com/RaoAhmadRaza/source-code-repo.git
+cd source-code-repo
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs   # drift + riverpod codegen
 flutter run
